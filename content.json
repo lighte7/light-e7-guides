@@ -1,5 +1,14 @@
 {
-  "posts": [],
+  "posts": [
+    {
+      "title": "test",
+      "category": "RTA strategy",
+      "hero": "",
+      "summary": "aaaa",
+      "body": "aaaaa",
+      "id": "test-1796802355475"
+    }
+  ],
   "heroes": [
     {
       "id": "abigail",
