@@ -3153,5 +3153,139 @@
     "C": [],
     "D": []
   },
-  "heroSource": "https://github.com/CeciliaBot/CeciliaBot.github.io/blob/master/data/HeroDatabase.json"
+  "heroSource": "https://github.com/CeciliaBot/CeciliaBot.github.io/blob/master/data/HeroDatabase.json",
+  "tierList": {
+    "title": "LIGHT_E7'S EARLY SEASON TIER LIST",
+    "rows": [
+      {
+        "tier": "TIER 0",
+        "label": "META PILLARS",
+        "ids": [
+          "lady-of-the-scales",
+          "lisette",
+          "rhianna-and-luciella",
+          "school-nurse-yulha"
+        ]
+      },
+      {
+        "tier": "S",
+        "label": "CORE UNITS",
+        "ids": [
+          "bunny-girl-mafia-yufine",
+          "bunny-girl-maid-cecilia",
+          "belian",
+          "aubade-ludwig",
+          "aube",
+          "shepherd-of-the-dark-diene",
+          "estelle",
+          "perfumer-byblis",
+          "boss-arunka",
+          "uncharted-pioneer-politis",
+          "notos",
+          "harsetti",
+          "rinak",
+          "ruele-of-light",
+          "salome",
+          "tidal-rift-elvira",
+          "new-moon-luna"
+        ]
+      },
+      {
+        "tier": "A",
+        "label": "COMMON PICKS",
+        "ids": [
+          "eye-of-the-abyss-fumyr",
+          "bunny-girl-great-detective-moro",
+          "dark-corvus",
+          "genesis-ras",
+          "arbiter-vildred",
+          "kawerik",
+          "schniel",
+          "desert-jewel-basar",
+          "chaos-sect-axe",
+          "monarch-of-the-sword-iseria",
+          "haru",
+          "mei-lin",
+          "spirit-eye-celine",
+          "midnight-gala-lilias",
+          "aki",
+          "empyrean-ilynav",
+          "faithless-lidica",
+          "frieren",
+          "frida",
+          "hecate",
+          "ivana",
+          "mort",
+          "young-senya",
+          "silvertide-christy",
+          "hellion-lua",
+          "bystander-hwayoung"
+        ]
+      },
+      {
+        "tier": "B",
+        "label": "RARE PICKS",
+        "ids": [
+          "sea-phantom-politis",
+          "death-dealer-ray",
+          "fern",
+          "aram",
+          "architect-laika",
+          "disciplinary-prefect-aria",
+          "setsuka",
+          "renoa",
+          "lone-wolf-peira",
+          "sage-baal-sezan",
+          "lone-crescent-bellona",
+          "politis",
+          "witch-of-the-mere-tenebria",
+          "infinite-horizon-achates",
+          "moon-bunny-dominiel",
+          "little-queen-charlotte",
+          "swift-flagbearer-sigret",
+          "tori",
+          "abyssal-yufine",
+          "afternoon-soak-flan",
+          "argent-waves-hwayoung",
+          "elena",
+          "elvira",
+          "fallen-cecilia",
+          "festive-eda",
+          "last-rider-krau",
+          "maid-chloe",
+          "urban-shadow-choux",
+          "crimson-armin",
+          "wretched-rose",
+          "inheritor-amiki",
+          "designer-lilibet",
+          "landy",
+          "operator-sigret"
+        ]
+      },
+      {
+        "tier": "",
+        "label": "ANY UNIT YOU DONT SEE IS PROBABLY OUTDATED",
+        "ids": []
+      },
+      {
+        "tier": "",
+        "label": "CLEAVE STUFF ONLY",
+        "ids": [
+          "zio",
+          "briar-witch-iseria",
+          "amid",
+          "commander-pavel",
+          "eternal-wanderer-ludwig",
+          "lidica",
+          "requiem-roana",
+          "saria",
+          "tactical-archetype-coli",
+          "successor-taeyou",
+          "summer-break-charlotte",
+          "silver-blade-aramintha",
+          "straze"
+        ]
+      }
+    ]
+  }
 }
