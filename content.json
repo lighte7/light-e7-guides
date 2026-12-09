@@ -1,11 +1,3157 @@
 {
   "posts": [],
-  "heroes": [],
+  "heroes": [
+    {
+      "id": "abigail",
+      "gameId": "c1144",
+      "name": "Abigail",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "abyssal-yufine",
+      "gameId": "c2016",
+      "name": "Abyssal Yufine",
+      "element": "Dark",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "achates",
+      "gameId": "c1017",
+      "name": "Achates",
+      "element": "Fire",
+      "class": "Soul Weaver",
+      "rarity": 4
+    },
+    {
+      "id": "acolyte-of-the-end-kayron",
+      "gameId": "c6023",
+      "name": "Acolyte of the End Kayron",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "adin",
+      "gameId": "c3143",
+      "name": "Adin",
+      "element": "Earth",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "adlay",
+      "gameId": "c3043",
+      "name": "Adlay",
+      "element": "Earth",
+      "class": "Mage",
+      "rarity": 3
+    },
+    {
+      "id": "adventurer-ras",
+      "gameId": "c5001",
+      "name": "Adventurer Ras",
+      "element": "Fire",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "aegiselle",
+      "gameId": "c1138",
+      "name": "ae-GISELLE",
+      "element": "Earth",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "aekarina",
+      "gameId": "c1137",
+      "name": "ae-KARINA",
+      "element": "Ice",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "aeningning",
+      "gameId": "c1140",
+      "name": "ae-NINGNING",
+      "element": "Fire",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "aewinter",
+      "gameId": "c1139",
+      "name": "ae-WINTER",
+      "element": "Fire",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "afternoon-soak-flan",
+      "gameId": "c5110",
+      "name": "Afternoon Soak Flan",
+      "element": "Fire",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "ainos",
+      "gameId": "c3105",
+      "name": "Ainos",
+      "element": "Dark",
+      "class": "Soul Weaver",
+      "rarity": 3
+    },
+    {
+      "id": "ainos-20",
+      "gameId": "c4105",
+      "name": "Ainos 2.0",
+      "element": "Dark",
+      "class": "Soul Weaver",
+      "rarity": 3
+    },
+    {
+      "id": "ains",
+      "gameId": "c3093",
+      "name": "Ains",
+      "element": "Earth",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "ainz-ooal-gown",
+      "gameId": "c1155",
+      "name": "Ainz Ooal Gown",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "aither",
+      "gameId": "c1018",
+      "name": "Aither",
+      "element": "Ice",
+      "class": "Soul Weaver",
+      "rarity": 3
+    },
+    {
+      "id": "aki",
+      "gameId": "c1179",
+      "name": "Aki",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "albedo",
+      "gameId": "c1156",
+      "name": "Albedo",
+      "element": "Earth",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "alencia",
+      "gameId": "c1100",
+      "name": "Alencia",
+      "element": "Earth",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "alexa",
+      "gameId": "c3012",
+      "name": "Alexa",
+      "element": "Ice",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "allrounder-wanda",
+      "gameId": "c4065",
+      "name": "All-Rounder Wanda",
+      "element": "Dark",
+      "class": "Ranger",
+      "rarity": 3
+    },
+    {
+      "id": "ambitious-tywin",
+      "gameId": "c2042",
+      "name": "Ambitious Tywin",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "amid",
+      "gameId": "c1143",
+      "name": "Amid",
+      "element": "Ice",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "amiki",
+      "gameId": "c3158",
+      "name": "Amiki",
+      "element": "Ice",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "angel-of-light-angelica",
+      "gameId": "c6062",
+      "name": "Angel of Light Angelica",
+      "element": "Light",
+      "class": "Mage",
+      "rarity": 4
+    },
+    {
+      "id": "angelic-montmorancy",
+      "gameId": "c4042",
+      "name": "Angelic Montmorancy",
+      "element": "Ice",
+      "class": "Soul Weaver",
+      "rarity": 3
+    },
+    {
+      "id": "angelica",
+      "gameId": "c1062",
+      "name": "Angelica",
+      "element": "Ice",
+      "class": "Soul Weaver",
+      "rarity": 4
+    },
+    {
+      "id": "apocalypse-ravi",
+      "gameId": "c2019",
+      "name": "Apocalypse Ravi",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "aram",
+      "gameId": "c5175",
+      "name": "Aram",
+      "element": "Fire",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "aramintha",
+      "gameId": "c1048",
+      "name": "Aramintha",
+      "element": "Fire",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "arbiter-vildred",
+      "gameId": "c2007",
+      "name": "Arbiter Vildred",
+      "element": "Dark",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "archdemons-shadow",
+      "gameId": "c5004",
+      "name": "Archdemon's Shadow",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "architect-laika",
+      "gameId": "c2099",
+      "name": "Architect Laika",
+      "element": "Light",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "argent-waves-hwayoung",
+      "gameId": "c5128",
+      "name": "Argent Waves Hwayoung",
+      "element": "Ice",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "aria",
+      "gameId": "c1129",
+      "name": "Aria",
+      "element": "Ice",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "armin",
+      "gameId": "c1008",
+      "name": "Armin",
+      "element": "Earth",
+      "class": "Knight",
+      "rarity": 4
+    },
+    {
+      "id": "arowell",
+      "gameId": "c3004",
+      "name": "Arowell",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "arunka",
+      "gameId": "c1124",
+      "name": "Arunka",
+      "element": "Earth",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "assassin-cartuja",
+      "gameId": "c2013",
+      "name": "Assassin Cartuja",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 4
+    },
+    {
+      "id": "assassin-cidd",
+      "gameId": "c2014",
+      "name": "Assassin Cidd",
+      "element": "Dark",
+      "class": "Thief",
+      "rarity": 4
+    },
+    {
+      "id": "assassin-coli",
+      "gameId": "c2033",
+      "name": "Assassin Coli",
+      "element": "Dark",
+      "class": "Thief",
+      "rarity": 4
+    },
+    {
+      "id": "astromancer-elena",
+      "gameId": "c2091",
+      "name": "Astromancer Elena",
+      "element": "Light",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "aubade-ludwig",
+      "gameId": "c5069",
+      "name": "Aubade Ludwig",
+      "element": "Ice",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "aube",
+      "gameId": "c5190",
+      "name": "Aube",
+      "element": "Ice",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "auxiliary-lots",
+      "gameId": "c2031",
+      "name": "Auxiliary Lots",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 4
+    },
+    {
+      "id": "azalea",
+      "gameId": "c3031",
+      "name": "Azalea",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "baal-sezan",
+      "gameId": "c1015",
+      "name": "Baal & Sezan",
+      "element": "Fire",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "bad-cat-armin",
+      "gameId": "c6008",
+      "name": "Bad Cat Armin",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 4
+    },
+    {
+      "id": "baiken",
+      "gameId": "c1093",
+      "name": "Baiken",
+      "element": "Earth",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "basar",
+      "gameId": "c1053",
+      "name": "Basar",
+      "element": "Earth",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "bask",
+      "gameId": "c3006",
+      "name": "Bask",
+      "element": "Ice",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "batisse",
+      "gameId": "c3095",
+      "name": "Batisse",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "beehoo",
+      "gameId": "c1141",
+      "name": "Beehoo",
+      "element": "Fire",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "belian",
+      "gameId": "c1117",
+      "name": "Belian",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "bellona",
+      "gameId": "c1071",
+      "name": "Bellona",
+      "element": "Earth",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "benevolent-romann",
+      "gameId": "c2043",
+      "name": "Benevolent Romann",
+      "element": "Light",
+      "class": "Mage",
+      "rarity": 4
+    },
+    {
+      "id": "benimaru",
+      "gameId": "c1146",
+      "name": "Benimaru",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "bernard",
+      "gameId": "c3162",
+      "name": "Bernard",
+      "element": "Earth",
+      "class": "Soul Weaver",
+      "rarity": 3
+    },
+    {
+      "id": "birgitta",
+      "gameId": "c1160",
+      "name": "Birgitta",
+      "element": "Ice",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "blaze-dingo",
+      "gameId": "c2021",
+      "name": "Blaze Dingo",
+      "element": "Light",
+      "class": "Soul Weaver",
+      "rarity": 4
+    },
+    {
+      "id": "blood-blade-karin",
+      "gameId": "c2011",
+      "name": "Blood Blade Karin",
+      "element": "Dark",
+      "class": "Thief",
+      "rarity": 4
+    },
+    {
+      "id": "blood-moon-haste",
+      "gameId": "c2039",
+      "name": "Blood Moon Haste",
+      "element": "Dark",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "blooming-lidica",
+      "gameId": "c5046",
+      "name": "Blooming Lidica",
+      "element": "Earth",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "bomb-model-kanna",
+      "gameId": "c1097",
+      "name": "Bomb Model Kanna",
+      "element": "Fire",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "boss-arunka",
+      "gameId": "c2124",
+      "name": "Boss Arunka",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "briar-witch-iseria",
+      "gameId": "c2024",
+      "name": "Briar Witch Iseria",
+      "element": "Dark",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "brieg",
+      "gameId": "c1145",
+      "name": "Brieg",
+      "element": "Ice",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "bunny-girl-great-detective-moro",
+      "gameId": "c2187",
+      "name": "Bunny Girl Great Detective Moro",
+      "element": "Light",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "bunny-girl-mafia-yufine",
+      "gameId": "c7016",
+      "name": "Bunny Girl Mafia Yufine",
+      "element": "Ice",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "bunny-girl-maid-cecilia",
+      "gameId": "c5002",
+      "name": "Bunny Girl Maid Cecilia",
+      "element": "Earth",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "butcher-corps-inquisitor",
+      "gameId": "c3001",
+      "name": "Butcher Corps Inquisitor",
+      "element": "Fire",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "byblis",
+      "gameId": "c1154",
+      "name": "Byblis",
+      "element": "Ice",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "bystander-hwayoung",
+      "gameId": "c2128",
+      "name": "Bystander Hwayoung",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "camilla",
+      "gameId": "c3124",
+      "name": "Camilla",
+      "element": "Light",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "captain-rikoris",
+      "gameId": "c4034",
+      "name": "Captain Rikoris",
+      "element": "Light",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "carmainerose",
+      "gameId": "c3071",
+      "name": "Carmainerose",
+      "element": "Fire",
+      "class": "Mage",
+      "rarity": 3
+    },
+    {
+      "id": "carrot",
+      "gameId": "c3051",
+      "name": "Carrot",
+      "element": "Fire",
+      "class": "Mage",
+      "rarity": 3
+    },
+    {
+      "id": "cartuja",
+      "gameId": "c1013",
+      "name": "Cartuja",
+      "element": "Earth",
+      "class": "Warrior",
+      "rarity": 4
+    },
+    {
+      "id": "cecilia",
+      "gameId": "c1002",
+      "name": "Cecilia",
+      "element": "Fire",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "celeste",
+      "gameId": "c3064",
+      "name": "Celeste",
+      "element": "Light",
+      "class": "Ranger",
+      "rarity": 3
+    },
+    {
+      "id": "celestial-mercedes",
+      "gameId": "c2005",
+      "name": "Celestial Mercedes",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 4
+    },
+    {
+      "id": "celine",
+      "gameId": "c1103",
+      "name": "Celine",
+      "element": "Earth",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "cerise",
+      "gameId": "c1081",
+      "name": "Cerise",
+      "element": "Ice",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "cermia",
+      "gameId": "c1079",
+      "name": "Cermia",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "challenger-dominiel",
+      "gameId": "c2037",
+      "name": "Challenger Dominiel",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 4
+    },
+    {
+      "id": "champion-zerato",
+      "gameId": "c2010",
+      "name": "Champion Zerato",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 4
+    },
+    {
+      "id": "chaos-inquisitor",
+      "gameId": "c4001",
+      "name": "Chaos Inquisitor",
+      "element": "Fire",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "chaos-sect-axe",
+      "gameId": "c4025",
+      "name": "Chaos Sect Axe",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "charles",
+      "gameId": "c1027",
+      "name": "Charles",
+      "element": "Earth",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "charlotte",
+      "gameId": "c1009",
+      "name": "Charlotte",
+      "element": "Fire",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "chloe",
+      "gameId": "c1049",
+      "name": "Chloe",
+      "element": "Ice",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "choux",
+      "gameId": "c1101",
+      "name": "Choux",
+      "element": "Ice",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "christy",
+      "gameId": "c3123",
+      "name": "Christy",
+      "element": "Earth",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "church-of-ilryos-axe",
+      "gameId": "c3025",
+      "name": "Church of Ilryos Axe",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "cidd",
+      "gameId": "c1014",
+      "name": "Cidd",
+      "element": "Earth",
+      "class": "Thief",
+      "rarity": 4
+    },
+    {
+      "id": "clarissa",
+      "gameId": "c1028",
+      "name": "Clarissa",
+      "element": "Ice",
+      "class": "Warrior",
+      "rarity": 4
+    },
+    {
+      "id": "claudia",
+      "gameId": "c3156",
+      "name": "Claudia",
+      "element": "Fire",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "closer-charles",
+      "gameId": "c2027",
+      "name": "Closer Charles",
+      "element": "Dark",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "coli",
+      "gameId": "c1033",
+      "name": "Coli",
+      "element": "Ice",
+      "class": "Thief",
+      "rarity": 4
+    },
+    {
+      "id": "command-model-laika",
+      "gameId": "c1099",
+      "name": "Command Model Laika",
+      "element": "Earth",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "commander-lorina",
+      "gameId": "c4035",
+      "name": "Commander Lorina",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "commander-pavel",
+      "gameId": "c2080",
+      "name": "Commander Pavel",
+      "element": "Light",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "conqueror-lilias",
+      "gameId": "c2089",
+      "name": "Conqueror Lilias",
+      "element": "Light",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "corvus",
+      "gameId": "c1012",
+      "name": "Corvus",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 4
+    },
+    {
+      "id": "crescent-moon-rin",
+      "gameId": "c2054",
+      "name": "Crescent Moon Rin",
+      "element": "Dark",
+      "class": "Thief",
+      "rarity": 4
+    },
+    {
+      "id": "crimson-armin",
+      "gameId": "c2008",
+      "name": "Crimson Armin",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 4
+    },
+    {
+      "id": "crozet",
+      "gameId": "c1036",
+      "name": "Crozet",
+      "element": "Ice",
+      "class": "Knight",
+      "rarity": 4
+    },
+    {
+      "id": "dark-corvus",
+      "gameId": "c2012",
+      "name": "Dark Corvus",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "death-dealer-ray",
+      "gameId": "c2090",
+      "name": "Death Dealer Ray",
+      "element": "Dark",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "desert-jewel-basar",
+      "gameId": "c2053",
+      "name": "Desert Jewel Basar",
+      "element": "Light",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "designer-lilibet",
+      "gameId": "c2095",
+      "name": "Designer Lilibet",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "destina",
+      "gameId": "c2022",
+      "name": "Destina",
+      "element": "Earth",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "diene",
+      "gameId": "c1076",
+      "name": "Diene",
+      "element": "Ice",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "dingo",
+      "gameId": "c1021",
+      "name": "Dingo",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 4
+    },
+    {
+      "id": "disciplinary-prefect-aria",
+      "gameId": "c2129",
+      "name": "Disciplinary Prefect Aria",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "dizzy",
+      "gameId": "c1094",
+      "name": "Dizzy",
+      "element": "Ice",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "doll-maker-pearlhorizon",
+      "gameId": "c4073",
+      "name": "Doll Maker Pearlhorizon",
+      "element": "Earth",
+      "class": "Mage",
+      "rarity": 3
+    },
+    {
+      "id": "dominiel",
+      "gameId": "c1037",
+      "name": "Dominiel",
+      "element": "Ice",
+      "class": "Mage",
+      "rarity": 4
+    },
+    {
+      "id": "doris",
+      "gameId": "c3044",
+      "name": "Doris",
+      "element": "Light",
+      "class": "Soul Weaver",
+      "rarity": 3
+    },
+    {
+      "id": "dragon-bride-senya",
+      "gameId": "c2106",
+      "name": "Dragon Bride Senya",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "dragon-king-sharun",
+      "gameId": "c2132",
+      "name": "Dragon King Sharun",
+      "element": "Light",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "eaton",
+      "gameId": "c3094",
+      "name": "Eaton",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "eda",
+      "gameId": "c1111",
+      "name": "Eda",
+      "element": "Ice",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "edward-elric",
+      "gameId": "c1134",
+      "name": "Edward Elric",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "elena",
+      "gameId": "c1091",
+      "name": "Elena",
+      "element": "Ice",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "eligos",
+      "gameId": "c1142",
+      "name": "Eligos",
+      "element": "Fire",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "elphelt",
+      "gameId": "c1105",
+      "name": "Elphelt",
+      "element": "Fire",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "elson",
+      "gameId": "c3054",
+      "name": "Elson",
+      "element": "Light",
+      "class": "Soul Weaver",
+      "rarity": 3
+    },
+    {
+      "id": "elvira",
+      "gameId": "c1148",
+      "name": "Elvira",
+      "element": "Ice",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "emilia",
+      "gameId": "c1116",
+      "name": "Emilia",
+      "element": "Ice",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "empyrean-ilynav",
+      "gameId": "c2113",
+      "name": "Empyrean Ilynav",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "enott",
+      "gameId": "c3022",
+      "name": "Enott",
+      "element": "Ice",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "ervalen",
+      "gameId": "c1108",
+      "name": "Ervalen",
+      "element": "Earth",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "estelle",
+      "gameId": "c1183",
+      "name": "Estelle",
+      "element": "Earth",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "eternal-wanderer-ludwig",
+      "gameId": "c2069",
+      "name": "Eternal Wanderer Ludwig",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "eye-of-the-abyss-fumyr",
+      "gameId": "c5147",
+      "name": "Eye of the Abyss Fumyr",
+      "element": "Earth",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "ezra",
+      "gameId": "c3157",
+      "name": "Ezra",
+      "element": "Earth",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "fairytale-tenebria",
+      "gameId": "c5050",
+      "name": "Fairytale Tenebria",
+      "element": "Ice",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "faithless-lidica",
+      "gameId": "c2046",
+      "name": "Faithless Lidica",
+      "element": "Light",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "falconer-kluri",
+      "gameId": "c4003",
+      "name": "Falconer Kluri",
+      "element": "Earth",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "fallen-cecilia",
+      "gameId": "c2002",
+      "name": "Fallen Cecilia",
+      "element": "Dark",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "fenne",
+      "gameId": "c1170",
+      "name": "Fenne",
+      "element": "Ice",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "fenris",
+      "gameId": "c1158",
+      "name": "Fenris",
+      "element": "Earth",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "fern",
+      "gameId": "c1173",
+      "name": "Fern",
+      "element": "Ice",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "festive-eda",
+      "gameId": "c5111",
+      "name": "Festive Eda",
+      "element": "Fire",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "fighter-maya",
+      "gameId": "c2032",
+      "name": "Fighter Maya",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 4
+    },
+    {
+      "id": "flan",
+      "gameId": "c1110",
+      "name": "Flan",
+      "element": "Ice",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "free-spirit-tieria",
+      "gameId": "c3026",
+      "name": "Free Spirit Tieria",
+      "element": "Light",
+      "class": "Warrior",
+      "rarity": 4
+    },
+    {
+      "id": "frida",
+      "gameId": "c1163",
+      "name": "Frida",
+      "element": "Ice",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "frieren",
+      "gameId": "c1172",
+      "name": "Frieren",
+      "element": "Earth",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "fumyr",
+      "gameId": "c1147",
+      "name": "Fumyr",
+      "element": "Ice",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "furious",
+      "gameId": "c1087",
+      "name": "Furious",
+      "element": "Ice",
+      "class": "Ranger",
+      "rarity": 4
+    },
+    {
+      "id": "general-purrgis",
+      "gameId": "c2035",
+      "name": "General Purrgis",
+      "element": "Light",
+      "class": "Warrior",
+      "rarity": 4
+    },
+    {
+      "id": "genesis-ras",
+      "gameId": "c2001",
+      "name": "Genesis Ras",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "glenn",
+      "gameId": "c3103",
+      "name": "Glenn",
+      "element": "Earth",
+      "class": "Ranger",
+      "rarity": 3
+    },
+    {
+      "id": "gloomyrain",
+      "gameId": "c3074",
+      "name": "Gloomyrain",
+      "element": "Light",
+      "class": "Mage",
+      "rarity": 3
+    },
+    {
+      "id": "godmother",
+      "gameId": "c3101",
+      "name": "Godmother",
+      "element": "Fire",
+      "class": "Ranger",
+      "rarity": 3
+    },
+    {
+      "id": "great-chief-khawana",
+      "gameId": "c2086",
+      "name": "Great Chief Khawana",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 4
+    },
+    {
+      "id": "guard-captain-krau",
+      "gameId": "c5070",
+      "name": "Guard Captain Krau",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "guider-aither",
+      "gameId": "c2018",
+      "name": "Guider Aither",
+      "element": "Light",
+      "class": "Mage",
+      "rarity": 4
+    },
+    {
+      "id": "gunther",
+      "gameId": "c3024",
+      "name": "Gunther",
+      "element": "Light",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "harsetti",
+      "gameId": "c1153",
+      "name": "Harsetti",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "haru",
+      "gameId": "c1192",
+      "name": "Haru",
+      "element": "Ice",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "hasol",
+      "gameId": "c3135",
+      "name": "Hasol",
+      "element": "Dark",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "haste",
+      "gameId": "c1039",
+      "name": "Haste",
+      "element": "Fire",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "hataan",
+      "gameId": "c3091",
+      "name": "Hataan",
+      "element": "Fire",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "hazel",
+      "gameId": "c3041",
+      "name": "Hazel",
+      "element": "Fire",
+      "class": "Soul Weaver",
+      "rarity": 3
+    },
+    {
+      "id": "hecate",
+      "gameId": "c1178",
+      "name": "Hecate",
+      "element": "Earth",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "helen",
+      "gameId": "c3122",
+      "name": "Helen",
+      "element": "Ice",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "helga",
+      "gameId": "c3023",
+      "name": "Helga",
+      "element": "Earth",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "hellion-lua",
+      "gameId": "c2126",
+      "name": "Hellion Lua",
+      "element": "Dark",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "holiday-yufine",
+      "gameId": "c5016",
+      "name": "Holiday Yufine",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "holy-flame-adin",
+      "gameId": "c4141",
+      "name": "Holy Flame Adin",
+      "element": "Fire",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "hurado",
+      "gameId": "c3055",
+      "name": "Hurado",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 3
+    },
+    {
+      "id": "hwayoung",
+      "gameId": "c1128",
+      "name": "Hwayoung",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "ian",
+      "gameId": "c3102",
+      "name": "Ian",
+      "element": "Ice",
+      "class": "Ranger",
+      "rarity": 3
+    },
+    {
+      "id": "ilynav",
+      "gameId": "c1113",
+      "name": "Ilynav",
+      "element": "Fire",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "immortal-wukong",
+      "gameId": "c1161",
+      "name": "Immortal Wukong",
+      "element": "Earth",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "inferno-khawazu",
+      "gameId": "c2085",
+      "name": "Inferno Khawazu",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 4
+    },
+    {
+      "id": "infinite-horizon-achates",
+      "gameId": "c6017",
+      "name": "Infinite Horizon Achates",
+      "element": "Light",
+      "class": "Soul Weaver",
+      "rarity": 4
+    },
+    {
+      "id": "inheritor-amiki",
+      "gameId": "c4158",
+      "name": "Inheritor Amiki",
+      "element": "Ice",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "iseria",
+      "gameId": "c1024",
+      "name": "Iseria",
+      "element": "Earth",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "ivana",
+      "gameId": "c1182",
+      "name": "Ivana",
+      "element": "Fire",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "jacko",
+      "gameId": "c1130",
+      "name": "Jack-O'",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "januta",
+      "gameId": "c3131",
+      "name": "Januta",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "jecht",
+      "gameId": "c3053",
+      "name": "Jecht",
+      "element": "Earth",
+      "class": "Soul Weaver",
+      "rarity": 3
+    },
+    {
+      "id": "jena",
+      "gameId": "c3052",
+      "name": "Jena",
+      "element": "Ice",
+      "class": "Mage",
+      "rarity": 3
+    },
+    {
+      "id": "jenua",
+      "gameId": "c1055",
+      "name": "Jenua",
+      "element": "Fire",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "judge-kise",
+      "gameId": "c2006",
+      "name": "Judge Kise",
+      "element": "Light",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "judith",
+      "gameId": "c3011",
+      "name": "Judith",
+      "element": "Fire",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "juni",
+      "gameId": "c3151",
+      "name": "Juni",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "kane",
+      "gameId": "c1152",
+      "name": "Kane",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "karin",
+      "gameId": "c1011",
+      "name": "Karin",
+      "element": "Ice",
+      "class": "Thief",
+      "rarity": 4
+    },
+    {
+      "id": "kawerik",
+      "gameId": "c1073",
+      "name": "Kawerik",
+      "element": "Fire",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "kayron",
+      "gameId": "c1023",
+      "name": "Kayron",
+      "element": "Fire",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "ken",
+      "gameId": "c1047",
+      "name": "Ken",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "khawana",
+      "gameId": "c1086",
+      "name": "Khawana",
+      "element": "Fire",
+      "class": "Thief",
+      "rarity": 4
+    },
+    {
+      "id": "khawazu",
+      "gameId": "c1085",
+      "name": "Khawazu",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 4
+    },
+    {
+      "id": "kikirat-v2",
+      "gameId": "c3084",
+      "name": "Kikirat v2",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "kiris",
+      "gameId": "c3063",
+      "name": "Kiris",
+      "element": "Earth",
+      "class": "Ranger",
+      "rarity": 3
+    },
+    {
+      "id": "kise",
+      "gameId": "c1006",
+      "name": "Kise",
+      "element": "Ice",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "kitty-clarissa",
+      "gameId": "c2028",
+      "name": "Kitty Clarissa",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 4
+    },
+    {
+      "id": "kizuna-ai",
+      "gameId": "c1107",
+      "name": "Kizuna AI",
+      "element": "Fire",
+      "class": "Soul Weaver",
+      "rarity": 4
+    },
+    {
+      "id": "kluri",
+      "gameId": "c3003",
+      "name": "Kluri",
+      "element": "Earth",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "krau",
+      "gameId": "c1070",
+      "name": "Krau",
+      "element": "Ice",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "lady-of-the-scales",
+      "gameId": "c6005",
+      "name": "Lady of the Scales",
+      "element": "Light",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "laia",
+      "gameId": "c1159",
+      "name": "Laia",
+      "element": "Earth",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "landy",
+      "gameId": "c1109",
+      "name": "Landy",
+      "element": "Earth",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "last-piece-karin",
+      "gameId": "c6011",
+      "name": "Last Piece Karin",
+      "element": "Light",
+      "class": "Thief",
+      "rarity": 4
+    },
+    {
+      "id": "last-rider-krau",
+      "gameId": "c2070",
+      "name": "Last Rider Krau",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "leah",
+      "gameId": "c3163",
+      "name": "Leah",
+      "element": "Earth",
+      "class": "Ranger",
+      "rarity": 3
+    },
+    {
+      "id": "lena",
+      "gameId": "c3092",
+      "name": "Lena",
+      "element": "Ice",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "leo",
+      "gameId": "c1029",
+      "name": "Leo",
+      "element": "Earth",
+      "class": "Ranger",
+      "rarity": 4
+    },
+    {
+      "id": "lethe",
+      "gameId": "c5149",
+      "name": "Lethe",
+      "element": "Ice",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "lidica",
+      "gameId": "c1046",
+      "name": "Lidica",
+      "element": "Fire",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "lilias",
+      "gameId": "c1089",
+      "name": "Lilias",
+      "element": "Fire",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "lilibet",
+      "gameId": "c1095",
+      "name": "Lilibet",
+      "element": "Earth",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "lilka",
+      "gameId": "c3153",
+      "name": "Lilka",
+      "element": "Earth",
+      "class": "Ranger",
+      "rarity": 3
+    },
+    {
+      "id": "lionheart-cermia",
+      "gameId": "c2079",
+      "name": "Lionheart Cermia",
+      "element": "Light",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "lisette",
+      "gameId": "c2186",
+      "name": "Lisette",
+      "element": "Light",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "little-queen-charlotte",
+      "gameId": "c2009",
+      "name": "Little Queen Charlotte",
+      "element": "Light",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "lone-crescent-bellona",
+      "gameId": "c2071",
+      "name": "Lone Crescent Bellona",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "lone-wolf-peira",
+      "gameId": "c2125",
+      "name": "Lone Wolf Peira",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "lorina",
+      "gameId": "c3035",
+      "name": "Lorina",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "lots",
+      "gameId": "c1031",
+      "name": "Lots",
+      "element": "Earth",
+      "class": "Soul Weaver",
+      "rarity": 4
+    },
+    {
+      "id": "lua",
+      "gameId": "c1126",
+      "name": "Lua",
+      "element": "Ice",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "lucy",
+      "gameId": "c3113",
+      "name": "Lucy",
+      "element": "Earth",
+      "class": "Soul Weaver",
+      "rarity": 3
+    },
+    {
+      "id": "ludwig",
+      "gameId": "c1069",
+      "name": "Ludwig",
+      "element": "Earth",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "luluca",
+      "gameId": "c1082",
+      "name": "Luluca",
+      "element": "Ice",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "luna",
+      "gameId": "c1066",
+      "name": "Luna",
+      "element": "Ice",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "magic-scholar-doris",
+      "gameId": "c4044",
+      "name": "Magic Scholar Doris",
+      "element": "Light",
+      "class": "Soul Weaver",
+      "rarity": 3
+    },
+    {
+      "id": "maid-chloe",
+      "gameId": "c2049",
+      "name": "Maid Chloe",
+      "element": "Light",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "martial-artist-ken",
+      "gameId": "c2047",
+      "name": "Martial Artist Ken",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "mascot-hazel",
+      "gameId": "c4041",
+      "name": "Mascot Hazel",
+      "element": "Fire",
+      "class": "Soul Weaver",
+      "rarity": 3
+    },
+    {
+      "id": "maya",
+      "gameId": "c1032",
+      "name": "Maya",
+      "element": "Fire",
+      "class": "Knight",
+      "rarity": 4
+    },
+    {
+      "id": "mediator-kawerik",
+      "gameId": "c2073",
+      "name": "Mediator Kawerik",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "mei-lin",
+      "gameId": "c1191",
+      "name": "Mei Lin",
+      "element": "Fire",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "melany",
+      "gameId": "c3121",
+      "name": "Melany",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "melissa",
+      "gameId": "c1096",
+      "name": "Melissa",
+      "element": "Fire",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "mercedes",
+      "gameId": "c1005",
+      "name": "Mercedes",
+      "element": "Fire",
+      "class": "Mage",
+      "rarity": 4
+    },
+    {
+      "id": "mercenary-helga",
+      "gameId": "c4023",
+      "name": "Mercenary Helga",
+      "element": "Earth",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "midnight-gala-lilias",
+      "gameId": "c5089",
+      "name": "Midnight Gala Lilias",
+      "element": "Earth",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "milim",
+      "gameId": "c1122",
+      "name": "Milim",
+      "element": "Fire",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "mirsa",
+      "gameId": "c3014",
+      "name": "Mirsa",
+      "element": "Light",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "mistychain",
+      "gameId": "c3072",
+      "name": "Mistychain",
+      "element": "Ice",
+      "class": "Mage",
+      "rarity": 3
+    },
+    {
+      "id": "monarch-of-the-sword-iseria",
+      "gameId": "c6024",
+      "name": "Monarch of the Sword Iseria",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "montmorancy",
+      "gameId": "c3042",
+      "name": "Montmorancy",
+      "element": "Ice",
+      "class": "Soul Weaver",
+      "rarity": 3
+    },
+    {
+      "id": "moon-bunny-dominiel",
+      "gameId": "c6037",
+      "name": "Moon Bunny Dominiel",
+      "element": "Light",
+      "class": "Soul Weaver",
+      "rarity": 4
+    },
+    {
+      "id": "mort",
+      "gameId": "c1104",
+      "name": "Mort",
+      "element": "Earth",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "mucacha",
+      "gameId": "c3033",
+      "name": "Mucacha",
+      "element": "Earth",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "mui",
+      "gameId": "c1044",
+      "name": "Mui",
+      "element": "Earth",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "muse-rima",
+      "gameId": "c4062",
+      "name": "Muse Rima",
+      "element": "Ice",
+      "class": "Ranger",
+      "rarity": 3
+    },
+    {
+      "id": "muwi",
+      "gameId": "c3132",
+      "name": "Muwi",
+      "element": "Ice",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "nahkwol",
+      "gameId": "c1151",
+      "name": "Nahkwol",
+      "element": "Fire",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "navy-captain-landy",
+      "gameId": "c2109",
+      "name": "Navy Captain Landy",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "nemunas",
+      "gameId": "c3061",
+      "name": "Nemunas",
+      "element": "Fire",
+      "class": "Ranger",
+      "rarity": 3
+    },
+    {
+      "id": "new-kid-adin",
+      "gameId": "c2165",
+      "name": "New Kid Adin",
+      "element": "Dark",
+      "class": "Thief",
+      "rarity": 4
+    },
+    {
+      "id": "new-moon-luna",
+      "gameId": "c2066",
+      "name": "New Moon Luna",
+      "element": "Light",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "notos",
+      "gameId": "c2181",
+      "name": "Notos",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "ocean-breeze-luluca",
+      "gameId": "c5082",
+      "name": "Ocean Breeze Luluca",
+      "element": "Earth",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "operator-sigret",
+      "gameId": "c2072",
+      "name": "Operator Sigret",
+      "element": "Dark",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "orte",
+      "gameId": "c3133",
+      "name": "Orte",
+      "element": "Earth",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "otillie",
+      "gameId": "c3045",
+      "name": "Otillie",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 3
+    },
+    {
+      "id": "pavel",
+      "gameId": "c1080",
+      "name": "Pavel",
+      "element": "Earth",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "peacemaker-furious",
+      "gameId": "c2087",
+      "name": "Peacemaker Furious",
+      "element": "Dark",
+      "class": "Ranger",
+      "rarity": 4
+    },
+    {
+      "id": "pearlhorizon",
+      "gameId": "c3073",
+      "name": "Pearlhorizon",
+      "element": "Earth",
+      "class": "Mage",
+      "rarity": 3
+    },
+    {
+      "id": "peira",
+      "gameId": "c1125",
+      "name": "Peira",
+      "element": "Ice",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "penelope",
+      "gameId": "c3125",
+      "name": "Penelope",
+      "element": "Dark",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "perfumer-byblis",
+      "gameId": "c5154",
+      "name": "Perfumer Byblis",
+      "element": "Fire",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "pernilla",
+      "gameId": "c3165",
+      "name": "Pernilla",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "pirate-captain-flan",
+      "gameId": "c2110",
+      "name": "Pirate Captain Flan",
+      "element": "Dark",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "politis",
+      "gameId": "c1112",
+      "name": "Politis",
+      "element": "Fire",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "purrgis",
+      "gameId": "c1035",
+      "name": "Purrgis",
+      "element": "Earth",
+      "class": "Warrior",
+      "rarity": 4
+    },
+    {
+      "id": "pyllis",
+      "gameId": "c3005",
+      "name": "Pyllis",
+      "element": "Dark",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "ragnvald",
+      "gameId": "c3164",
+      "name": "Ragnvald",
+      "element": "Ice",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "ram",
+      "gameId": "c1115",
+      "name": "Ram",
+      "element": "Earth",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "ran",
+      "gameId": "c1118",
+      "name": "Ran",
+      "element": "Ice",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "ras",
+      "gameId": "c1001",
+      "name": "Ras",
+      "element": "Fire",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "ravi",
+      "gameId": "c1019",
+      "name": "Ravi",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "ray",
+      "gameId": "c1090",
+      "name": "Ray",
+      "element": "Earth",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "rem",
+      "gameId": "c1114",
+      "name": "Rem",
+      "element": "Ice",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "remnant-violet",
+      "gameId": "c2074",
+      "name": "Remnant Violet",
+      "element": "Dark",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "renoa",
+      "gameId": "c1193",
+      "name": "Renoa",
+      "element": "Dark",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "requiem-roana",
+      "gameId": "c2102",
+      "name": "Requiem Roana",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "requiemroar",
+      "gameId": "c3075",
+      "name": "Requiemroar",
+      "element": "Dark",
+      "class": "Soul Weaver",
+      "rarity": 3
+    },
+    {
+      "id": "researcher-carrot",
+      "gameId": "c4051",
+      "name": "Researcher Carrot",
+      "element": "Fire",
+      "class": "Mage",
+      "rarity": 3
+    },
+    {
+      "id": "revna",
+      "gameId": "c3160",
+      "name": "Revna",
+      "element": "Dark",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "rhianna-and-luciella",
+      "gameId": "c2185",
+      "name": "Rhianna and Luciella",
+      "element": "Dark",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "righteous-thief-roozid",
+      "gameId": "c4013",
+      "name": "Righteous Thief Roozid",
+      "element": "Earth",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "rikoris",
+      "gameId": "c3034",
+      "name": "Rikoris",
+      "element": "Light",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "rima",
+      "gameId": "c3062",
+      "name": "Rima",
+      "element": "Ice",
+      "class": "Ranger",
+      "rarity": 3
+    },
+    {
+      "id": "rimuru",
+      "gameId": "c1121",
+      "name": "Rimuru",
+      "element": "Earth",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "rin",
+      "gameId": "c1054",
+      "name": "Rin",
+      "element": "Earth",
+      "class": "Soul Weaver",
+      "rarity": 4
+    },
+    {
+      "id": "rinak",
+      "gameId": "c1168",
+      "name": "Rinak",
+      "element": "Earth",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "riza-hawkeye",
+      "gameId": "c1136",
+      "name": "Riza Hawkeye",
+      "element": "Ice",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "roaming-warrior-leo",
+      "gameId": "c2029",
+      "name": "Roaming Warrior Leo",
+      "element": "Dark",
+      "class": "Ranger",
+      "rarity": 4
+    },
+    {
+      "id": "roana",
+      "gameId": "c1102",
+      "name": "Roana",
+      "element": "Earth",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "robin",
+      "gameId": "c1169",
+      "name": "Robin",
+      "element": "Fire",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "romann",
+      "gameId": "c1043",
+      "name": "Romann",
+      "element": "Ice",
+      "class": "Mage",
+      "rarity": 4
+    },
+    {
+      "id": "roozid",
+      "gameId": "c3013",
+      "name": "Roozid",
+      "element": "Earth",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "rose",
+      "gameId": "c1003",
+      "name": "Rose",
+      "element": "Ice",
+      "class": "Knight",
+      "rarity": 4
+    },
+    {
+      "id": "roy-mustang",
+      "gameId": "c1135",
+      "name": "Roy Mustang",
+      "element": "Fire",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "ruele-of-light",
+      "gameId": "c1022",
+      "name": "Ruele of Light",
+      "element": "Light",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "ruiza",
+      "gameId": "c1180",
+      "name": "Ruiza",
+      "element": "Fire",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "sage-baal-sezan",
+      "gameId": "c2015",
+      "name": "Sage Baal & Sezan",
+      "element": "Light",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "salome",
+      "gameId": "c2184",
+      "name": "Salome",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "saria",
+      "gameId": "c1177",
+      "name": "Saria",
+      "element": "Earth",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "savior-adin",
+      "gameId": "c4144",
+      "name": "Savior Adin",
+      "element": "Light",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "schniel",
+      "gameId": "c1060",
+      "name": "Schniel",
+      "element": "Earth",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "school-nurse-yulha",
+      "gameId": "c2131",
+      "name": "School Nurse Yulha",
+      "element": "Dark",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "schuri",
+      "gameId": "c1020",
+      "name": "Schuri",
+      "element": "Fire",
+      "class": "Ranger",
+      "rarity": 4
+    },
+    {
+      "id": "sea-phantom-politis",
+      "gameId": "c2112",
+      "name": "Sea Phantom Politis",
+      "element": "Dark",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "sealed-eye-surin",
+      "gameId": "c6065",
+      "name": "Sealed Eye Surin",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 4
+    },
+    {
+      "id": "seaside-bellona",
+      "gameId": "c5071",
+      "name": "Seaside Bellona",
+      "element": "Ice",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "senya",
+      "gameId": "c1106",
+      "name": "Senya",
+      "element": "Earth",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "serene-purity-adin",
+      "gameId": "c4142",
+      "name": "Serene Purity Adin",
+      "element": "Ice",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "serila",
+      "gameId": "c1040",
+      "name": "Serila",
+      "element": "Fire",
+      "class": "Mage",
+      "rarity": 4
+    },
+    {
+      "id": "setsuka",
+      "gameId": "c1176",
+      "name": "Setsuka",
+      "element": "Fire",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "sez",
+      "gameId": "c1038",
+      "name": "Sez",
+      "element": "Ice",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "shadow-knight-pyllis",
+      "gameId": "c4005",
+      "name": "Shadow Knight Pyllis",
+      "element": "Dark",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "shadow-rose",
+      "gameId": "c2003",
+      "name": "Shadow Rose",
+      "element": "Dark",
+      "class": "Knight",
+      "rarity": 4
+    },
+    {
+      "id": "shalltear",
+      "gameId": "c1157",
+      "name": "Shalltear",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "sharun",
+      "gameId": "c1132",
+      "name": "Sharun",
+      "element": "Earth",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "shepherd-jena",
+      "gameId": "c4052",
+      "name": "Shepherd Jena",
+      "element": "Ice",
+      "class": "Mage",
+      "rarity": 3
+    },
+    {
+      "id": "shepherd-of-the-dark-diene",
+      "gameId": "c2076",
+      "name": "Shepherd of the Dark Diene",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "shooting-star-achates",
+      "gameId": "c2017",
+      "name": "Shooting Star Achates",
+      "element": "Dark",
+      "class": "Soul Weaver",
+      "rarity": 4
+    },
+    {
+      "id": "shuna",
+      "gameId": "c1123",
+      "name": "Shuna",
+      "element": "Fire",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "sigret",
+      "gameId": "c1072",
+      "name": "Sigret",
+      "element": "Ice",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "silk",
+      "gameId": "c1004",
+      "name": "Silk",
+      "element": "Earth",
+      "class": "Ranger",
+      "rarity": 4
+    },
+    {
+      "id": "silver-blade-aramintha",
+      "gameId": "c2048",
+      "name": "Silver Blade Aramintha",
+      "element": "Light",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "silvertide-christy",
+      "gameId": "c4123",
+      "name": "Silvertide Christy",
+      "element": "Earth",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "sinful-angelica",
+      "gameId": "c2062",
+      "name": "Sinful Angelica",
+      "element": "Dark",
+      "class": "Soul Weaver",
+      "rarity": 4
+    },
+    {
+      "id": "sol",
+      "gameId": "c1092",
+      "name": "Sol",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "solitaria-of-the-snow",
+      "gameId": "c2111",
+      "name": "Solitaria of the Snow",
+      "element": "Light",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "sonia",
+      "gameId": "c3104",
+      "name": "Sonia",
+      "element": "Light",
+      "class": "Soul Weaver",
+      "rarity": 3
+    },
+    {
+      "id": "specimen-sez",
+      "gameId": "c2038",
+      "name": "Specimen Sez",
+      "element": "Light",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "specter-tenebria",
+      "gameId": "c2050",
+      "name": "Specter Tenebria",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "spirit-eye-celine",
+      "gameId": "c2103",
+      "name": "Spirit Eye Celine",
+      "element": "Light",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "stark",
+      "gameId": "c1174",
+      "name": "Stark",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "straze",
+      "gameId": "c1034",
+      "name": "Straze",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "successor-taeyou",
+      "gameId": "c2127",
+      "name": "Successor Taeyou",
+      "element": "Light",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "summer-break-charlotte",
+      "gameId": "c5009",
+      "name": "Summer Break Charlotte",
+      "element": "Ice",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "summers-disciple-alexa",
+      "gameId": "c4012",
+      "name": "Summer's Disciple Alexa",
+      "element": "Ice",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "summertime-iseria",
+      "gameId": "c5024",
+      "name": "Summertime Iseria",
+      "element": "Fire",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "surin",
+      "gameId": "c1065",
+      "name": "Surin",
+      "element": "Fire",
+      "class": "Thief",
+      "rarity": 4
+    },
+    {
+      "id": "suthan",
+      "gameId": "c3155",
+      "name": "Suthan",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 3
+    },
+    {
+      "id": "sven",
+      "gameId": "c3015",
+      "name": "Sven",
+      "element": "Dark",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "swift-flagbearer-sigret",
+      "gameId": "c5072",
+      "name": "Swift Flagbearer Sigret",
+      "element": "Fire",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "sylvan-sage-vivian",
+      "gameId": "c2088",
+      "name": "Sylvan Sage Vivian",
+      "element": "Light",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "tactical-archetype-coli",
+      "gameId": "c5033",
+      "name": "Tactical Archetype Coli",
+      "element": "Ice",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "taeyou",
+      "gameId": "c1127",
+      "name": "Taeyou",
+      "element": "Ice",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "talaz",
+      "gameId": "c3152",
+      "name": "Talaz",
+      "element": "Ice",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "talia",
+      "gameId": "c3154",
+      "name": "Talia",
+      "element": "Light",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "tamarinne",
+      "gameId": "c1067",
+      "name": "Tamarinne",
+      "element": "Fire",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "taranor-guard",
+      "gameId": "c3032",
+      "name": "Taranor Guard",
+      "element": "Ice",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "taranor-royal-guard",
+      "gameId": "c3002",
+      "name": "Taranor Royal Guard",
+      "element": "Ice",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "tempest-surin",
+      "gameId": "c2065",
+      "name": "Tempest Surin",
+      "element": "Light",
+      "class": "Thief",
+      "rarity": 4
+    },
+    {
+      "id": "tenebria",
+      "gameId": "c1050",
+      "name": "Tenebria",
+      "element": "Fire",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "tidal-rift-elvira",
+      "gameId": "c2148",
+      "name": "Tidal Rift Elvira",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "tieria",
+      "gameId": "c3021",
+      "name": "Tieria",
+      "element": "Fire",
+      "class": "Warrior",
+      "rarity": 3
+    },
+    {
+      "id": "top-model-luluca",
+      "gameId": "c2082",
+      "name": "Top Model Luluca",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "tori",
+      "gameId": "c1171",
+      "name": "Tori",
+      "element": "Fire",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "troublemaker-crozet",
+      "gameId": "c2036",
+      "name": "Troublemaker Crozet",
+      "element": "Dark",
+      "class": "Knight",
+      "rarity": 4
+    },
+    {
+      "id": "twisted-eidolon-kayron",
+      "gameId": "c2023",
+      "name": "Twisted Eidolon Kayron",
+      "element": "Light",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "tywin",
+      "gameId": "c1042",
+      "name": "Tywin",
+      "element": "Ice",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "unbound-knight-arowell",
+      "gameId": "c4004",
+      "name": "Unbound Knight Arowell",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "uncharted-pioneer-politis",
+      "gameId": "c5112",
+      "name": "Uncharted Pioneer Politis",
+      "element": "Ice",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "urban-shadow-choux",
+      "gameId": "c2101",
+      "name": "Urban Shadow Choux",
+      "element": "Dark",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "verdant-adin",
+      "gameId": "c4143",
+      "name": "Verdant Adin",
+      "element": "Earth",
+      "class": "Thief",
+      "rarity": 3
+    },
+    {
+      "id": "veronica",
+      "gameId": "c1150",
+      "name": "Veronica",
+      "element": "Fire",
+      "class": "Ranger",
+      "rarity": 4
+    },
+    {
+      "id": "victorika",
+      "gameId": "c1166",
+      "name": "Victorika",
+      "element": "Fire",
+      "class": "Knight",
+      "rarity": 4
+    },
+    {
+      "id": "vigilante-leader-glenn",
+      "gameId": "c4103",
+      "name": "Vigilante Leader Glenn",
+      "element": "Earth",
+      "class": "Ranger",
+      "rarity": 3
+    },
+    {
+      "id": "vildred",
+      "gameId": "c1007",
+      "name": "Vildred",
+      "element": "Earth",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "violet",
+      "gameId": "c1074",
+      "name": "Violet",
+      "element": "Earth",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
+      "id": "vivian",
+      "gameId": "c1088",
+      "name": "Vivian",
+      "element": "Earth",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "wanda",
+      "gameId": "c3065",
+      "name": "Wanda",
+      "element": "Dark",
+      "class": "Ranger",
+      "rarity": 3
+    },
+    {
+      "id": "wanderer-silk",
+      "gameId": "c2004",
+      "name": "Wanderer Silk",
+      "element": "Light",
+      "class": "Ranger",
+      "rarity": 4
+    },
+    {
+      "id": "wandering-prince-cidd",
+      "gameId": "c6014",
+      "name": "Wandering Prince Cidd",
+      "element": "Light",
+      "class": "Mage",
+      "rarity": 4
+    },
+    {
+      "id": "watcher-schuri",
+      "gameId": "c2020",
+      "name": "Watcher Schuri",
+      "element": "Light",
+      "class": "Ranger",
+      "rarity": 4
+    },
+    {
+      "id": "westwind-executioner-schuri",
+      "gameId": "c6020",
+      "name": "Westwind Executioner Schuri",
+      "element": "Dark",
+      "class": "Ranger",
+      "rarity": 4
+    },
+    {
+      "id": "witch-of-the-mere-tenebria",
+      "gameId": "c6050",
+      "name": "Witch of the Mere Tenebria",
+      "element": "Light",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "wretched-rose",
+      "gameId": "c6003",
+      "name": "Wretched Rose",
+      "element": "Light",
+      "class": "Soul Weaver",
+      "rarity": 4
+    },
+    {
+      "id": "yoonryoung",
+      "gameId": "c3134",
+      "name": "Yoonryoung",
+      "element": "Light",
+      "class": "Knight",
+      "rarity": 3
+    },
+    {
+      "id": "young-senya",
+      "gameId": "c1162",
+      "name": "Young Senya",
+      "element": "Earth",
+      "class": "Soul Weaver",
+      "rarity": 5
+    },
+    {
+      "id": "yufine",
+      "gameId": "c1016",
+      "name": "Yufine",
+      "element": "Earth",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "yulha",
+      "gameId": "c1131",
+      "name": "Yulha",
+      "element": "Earth",
+      "class": "Knight",
+      "rarity": 5
+    },
+    {
+      "id": "yuna",
+      "gameId": "c1030",
+      "name": "Yuna",
+      "element": "Ice",
+      "class": "Ranger",
+      "rarity": 5
+    },
+    {
+      "id": "zahhak",
+      "gameId": "c1119",
+      "name": "Zahhak",
+      "element": "Earth",
+      "class": "Warrior",
+      "rarity": 5
+    },
+    {
+      "id": "zealot-carmainerose",
+      "gameId": "c4071",
+      "name": "Zealot Carmainerose",
+      "element": "Fire",
+      "class": "Mage",
+      "rarity": 3
+    },
+    {
+      "id": "zeno",
+      "gameId": "c1083",
+      "name": "Zeno",
+      "element": "Ice",
+      "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "zerato",
+      "gameId": "c1010",
+      "name": "Zerato",
+      "element": "Ice",
+      "class": "Mage",
+      "rarity": 4
+    },
+    {
+      "id": "zio",
+      "gameId": "c1133",
+      "name": "Zio",
+      "element": "Dark",
+      "class": "Mage",
+      "rarity": 5
+    }
+  ],
   "tiers": {
     "S": [],
     "A": [],
     "B": [],
     "C": [],
     "D": []
-  }
+  },
+  "heroSource": "https://github.com/CeciliaBot/CeciliaBot.github.io/blob/master/data/HeroDatabase.json"
 }
