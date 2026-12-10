@@ -10,11 +10,9 @@
 <div id="artifactsSelected" class="build-choices"></div>
 <label for="priorityStats">Priority stats</label>
 <input id="priorityStats" placeholder="e.g. Speed > Effectiveness > HP%">
-<div class="build-stats">
-  <div><label for="necklace">Necklace main stat</label><input id="necklace" placeholder="e.g. Critical Hit Damage"></div>
-  <div><label for="ring">Ring main stat</label><input id="ring" placeholder="e.g. Effectiveness"></div>
-  <div><label for="boots">Boots main stat</label><input id="boots" placeholder="e.g. Speed"></div>
-</div>
+<h3>Gear slots</h3>
+<p id="gearHelp">Enter ideal substats in priority order, separated by commas or line breaks.</p>
+<div id="gearSlots" class="gear-slot-grid"></div>
 <h3>Recommended minimum stats</h3>
 <p>Fill in the stats you want players to aim for. Leave the rest blank.</p>
 <div id="minimumStats" class="build-stats"></div>
@@ -23,9 +21,32 @@
 <small>PNG, JPEG, or WebP up to 10 MB. The editor compresses the screenshot before saving it with the guide.</small>
 <div id="examplePreview"></div>
 <button id="removeExample" type="button" hidden>Remove screenshot</button>
-<small>Set icons via <a href="https://github.com/fribbels/Fribbels-Epic-7-Optimizer">Fribbels</a>. Artifact artwork via <a href="https://e7codex.com/">E7 Codex</a>.</small>
+<small>Set and gear slot icons via <a href="https://github.com/fribbels/Fribbels-Epic-7-Optimizer">Fribbels</a>. Artifact artwork via <a href="https://e7codex.com/">E7 Codex</a>.</small>
 </fieldset><label for="body">Guide content</label><div class="row" id="toolbar"><button data-prefix="**" data-suffix="**">Bold</button><button data-prefix="*" data-suffix="*">Italic</button><button data-prefix="\n## ">Heading</button><button data-prefix="\n- ">Bullet</button><button id="insertHero">Insert hero</button></div><label for="heroSearch">Search heroes to insert</label><input id="heroSearch" placeholder="Type a hero name"><select id="heroResults" aria-label="Matching heroes"></select><textarea id="body"></textarea><small>Formatting is saved as Markdown text. Public article rendering may differ from this preview.</small><div class="row"><button id="save">Save local draft</button><button id="show">Preview</button><button id="prepare" class="primary" disabled>Prepare publication</button><button id="reset">New guide</button></div><p id="status" role="status">Loading current content…</p></section><section id="previewBox" hidden><h2>Preview</h2><div id="preview"></div></section><section id="publishBox" hidden><h2>Publish to website</h2><p>Copy the prepared content, open GitHub, replace the entire content.json file, and commit changes. Only authorized GitHub users can commit. If anyone else has updated the site since preparation, prepare again before committing.</p><div class="row"><button id="copy">Copy prepared content</button><a href="https://github.com/lighte7/light-e7-guides/edit/main/content.json" target="_blank" rel="noopener">Open GitHub editor ↗</a></div><label for="output">Prepared content (backup)</label><textarea id="output" readonly></textarea></section></main><script>
-const $=id=>document.getElementById(id);let data=null,editing='';const fields=['title','category','hero','summary','body'];const key='light-e7-guide-draft-v1';const statFields = ['priorityStats', 'necklace', 'ring', 'boots'];
+const $=id=>document.getElementById(id);let data=null,editing='';const fields=['title','category','hero','summary','body'];const key='light-e7-guide-draft-v1';const statFields = ['priorityStats', ...guideBuild.mainStatSlots];
+const substatFields = Object.entries(guideBuild.gearSlots).map(([key, name]) => {
+  const slot = document.createElement('fieldset');
+  slot.className = 'gear-slot';
+  slot.append(guideBuild.slotHeading(key, 'legend'));
+  if (guideBuild.mainStatSlots.has(key)) {
+    const mainLabel = document.createElement('label');
+    mainLabel.htmlFor = key;
+    mainLabel.textContent = name + ' main stat';
+    const main = document.createElement('input');
+    main.id = key;
+    slot.append(mainLabel, main);
+  }
+  const label = document.createElement('label');
+  const input = document.createElement('textarea');
+  input.id = 'substats-' + key;
+  input.rows = 2;
+  input.setAttribute('aria-describedby', 'gearHelp');
+  label.htmlFor = input.id;
+  label.textContent = name + ' ideal substats';
+  slot.append(label, input);
+  $('gearSlots').append(slot);
+  return [key, input];
+});
 const picked = {sets: [], artifacts: []};
 const minimumInputs = Object.entries(guideBuild.minimumStats).map(([key, name]) => {
   const field = document.createElement('div');
@@ -120,14 +141,22 @@ function read() {
     .map(([key, input]) => [key, input.valueAsNumber])
     .filter(([, value]) => Number.isSafeInteger(value));
   if (targets.length) build.minimumStats = Object.fromEntries(targets);
+  const substats = substatFields.map(([key, input]) => [
+    key, input.value.split(/[,\n]+/).map(value => value.trim()).filter(Boolean)
+  ]).filter(([, values]) => values.length);
+  if (substats.length) build.substats = Object.fromEntries(substats);
   if (exampleSource) build.exampleImage = exampleSource;
-  post.build = targets.length || Object.values(build).some(value => value.length) ? build : null;
+  post.build = targets.length || substats.length || Object.values(build).some(value => value.length) ? build : null;
   return post;
 }
 function fill(post) {
   fields.forEach(key => { $(key).value = post[key] || (key === 'category' ? 'Hero guide' : ''); });
   statFields.forEach(key => { $(key).value = post.build?.[key] || ''; });
   for (const [key, input] of minimumInputs) input.value = post.build?.minimumStats?.[key] ?? '';
+  for (const [key, input] of substatFields) {
+    const values = post.build?.substats?.[key];
+    input.value = Array.isArray(values) ? values.join(', ') : '';
+  }
   imageRequest++;
   processingImage = false;
   $('exampleFile').value = '';
@@ -194,4 +223,4 @@ function status(s){$('status').textContent=s}function option(select,value,label)
     status('Enter a non-negative whole number for each minimum stat.');
     return;
   }
-  const p=read();if(!p.title.trim()||(!p.body.trim()&&!p.build)){status('Enter a title and add guide content or a recommended build.');return}try{const fresh=await load();const id=editing||p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now();const old=fresh.posts.find(x=>x.id===id);const post={...old,...p,id};if(!post.build)delete post.build;fresh.posts=[post,...fresh.posts.filter(x=>x.id!==id)];$('output').value=JSON.stringify(fresh,null,2);$('publishBox').hidden=false;status('Prepared. Follow the publishing steps below.')}catch(e){status(e.message)}};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('output').value);status('Copied. Open GitHub to commit.')}catch{$('output').select();status('Select and copy the prepared content manually.')}};const body=$('body');function insert(a,b=''){const start=body.selectionStart,end=body.selectionEnd;body.setRangeText(a+body.value.slice(start,end)+b,start,end,'end');body.focus();draft()}$('toolbar').querySelectorAll('[data-prefix]').forEach(b=>b.onclick=()=>insert(b.dataset.prefix.replace(/\\n/g,'\n'),b.dataset.suffix||''));function searchHeroes(){const q=$('heroSearch').value.toLowerCase();$('heroResults').replaceChildren();(data?.heroes||[]).filter(h=>h.name.toLowerCase().includes(q)).slice(0,40).forEach(h=>option($('heroResults'),h.id,h.name))}$('heroSearch').oninput=searchHeroes;$('insertHero').onclick=()=>{const h=data?.heroes.find(h=>h.id===$('heroResults').value);if(h)insert(h.name);else status('Search for a hero first.')};let timer;[...fields.map($),...statFields.map($),...minimumInputs.map(([,input])=>input)].forEach(input=>input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(draft,500)}));</script></html>
+  const p=read();if(!p.title.trim()||(!p.body.trim()&&!p.build)){status('Enter a title and add guide content or a recommended build.');return}try{const fresh=await load();const id=editing||p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now();const old=fresh.posts.find(x=>x.id===id);const post={...old,...p,id};if(!post.build)delete post.build;fresh.posts=[post,...fresh.posts.filter(x=>x.id!==id)];$('output').value=JSON.stringify(fresh,null,2);$('publishBox').hidden=false;status('Prepared. Follow the publishing steps below.')}catch(e){status(e.message)}};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('output').value);status('Copied. Open GitHub to commit.')}catch{$('output').select();status('Select and copy the prepared content manually.')}};const body=$('body');function insert(a,b=''){const start=body.selectionStart,end=body.selectionEnd;body.setRangeText(a+body.value.slice(start,end)+b,start,end,'end');body.focus();draft()}$('toolbar').querySelectorAll('[data-prefix]').forEach(b=>b.onclick=()=>insert(b.dataset.prefix.replace(/\\n/g,'\n'),b.dataset.suffix||''));function searchHeroes(){const q=$('heroSearch').value.toLowerCase();$('heroResults').replaceChildren();(data?.heroes||[]).filter(h=>h.name.toLowerCase().includes(q)).slice(0,40).forEach(h=>option($('heroResults'),h.id,h.name))}$('heroSearch').oninput=searchHeroes;$('insertHero').onclick=()=>{const h=data?.heroes.find(h=>h.id===$('heroResults').value);if(h)insert(h.name);else status('Search for a hero first.')};let timer;[...fields.map($),...statFields.map($),...minimumInputs.map(([,input])=>input),...substatFields.map(([,input])=>input)].forEach(input=>input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(draft,500)}));</script></html>

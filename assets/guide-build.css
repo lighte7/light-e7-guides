@@ -27,3 +27,24 @@
 .build-targets { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
 .build-example { display: block; max-width: 100%; height: auto; border-radius: 6px; }
 #examplePreview:not(:empty) { margin: 0.75rem 0; }
+
+.gear-slot-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 0.65rem;
+}
+.gear-slot {
+  min-width: 0;
+  margin: 0;
+  padding: 0.7rem;
+  border: 1px solid #383e48;
+  border-radius: 8px;
+  background: #1b1f27;
+}
+.gear-slot-heading { display: flex; align-items: center; gap: 0.4rem; padding: 0; margin: 0; font-weight: 700; }
+.gear-slot-icon { flex: 0 0 32px; width: 32px; height: 32px; background-repeat: no-repeat; }
+.gear-slot label { margin: 0.45rem 0 0.25rem; }
+.gear-slot textarea { min-height: 0; overflow-wrap: anywhere; }
+.gear-slot p { margin: 0.45rem 0 0.2rem; }
+.gear-slot ul { margin: 0; padding-left: 1.3rem; }

@@ -1,11 +1,64 @@
 const guideBuild = (() => {
   const base = new URL('.', document.currentScript.src);
-  const slots = {
-    priorityStats: 'Priority stats',
-    necklace: 'Necklace main stat',
-    ring: 'Ring main stat',
-    boots: 'Boots main stat'
+  const gearSlots = {
+    weapon: 'Weapon',
+    helmet: 'Helmet',
+    armor: 'Armor',
+    necklace: 'Necklace',
+    ring: 'Ring',
+    boots: 'Boots'
   };
+  const mainStatSlots = new Set(['necklace', 'ring', 'boots']);
+
+  function slotHeading(key, tag = 'h4') {
+    const heading = document.createElement(tag);
+    heading.className = 'gear-slot-heading';
+    const index = Object.keys(gearSlots).indexOf(key);
+    const icon = document.createElement('span');
+    icon.className = 'gear-slot-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.style.backgroundImage = `url("${new URL('gear-slot-icons.webp', base)}")`;
+    icon.style.backgroundPosition = `-${index * 32}px 0`;
+    heading.append(icon, gearSlots[key]);
+    return heading;
+  }
+
+  function gearCards(build) {
+    const cards = document.createElement('div');
+    cards.className = 'gear-slot-grid';
+    let hasDetails = false;
+    for (const key of Object.keys(gearSlots)) {
+      const card = document.createElement('section');
+      card.className = 'gear-slot';
+      card.append(slotHeading(key));
+
+      const mainStat = mainStatSlots.has(key) ? build?.[key] : null;
+      if (typeof mainStat === 'string' && mainStat.trim()) {
+        const main = document.createElement('p');
+        main.textContent = 'Main stat: ' + mainStat;
+        card.append(main);
+        hasDetails = true;
+      }
+
+      const values = build?.substats?.[key];
+      const substats = Array.isArray(values) ? values.filter(value => typeof value === 'string' && value.trim()) : [];
+      if (substats.length) {
+        const label = document.createElement('p');
+        label.textContent = 'Ideal substats';
+        const list = document.createElement('ul');
+        for (const substat of substats) {
+          const item = document.createElement('li');
+          item.textContent = substat;
+          list.append(item);
+        }
+        card.append(label, list);
+        hasDetails = true;
+      }
+
+      cards.append(card);
+    }
+    return hasDetails ? cards : null;
+  }
 
   const minimumStats = {
     attack: 'Attack',
@@ -72,10 +125,11 @@ const guideBuild = (() => {
       if (choices.length) add(label, choices);
     }
 
-    for (const [key, label] of Object.entries(slots)) {
-      const value = build?.[key];
-      if (typeof value === 'string' && value.trim()) add(label, [value]);
-    }
+    const priority = build?.priorityStats;
+    if (typeof priority === 'string' && priority.trim()) add('Priority stats', [priority]);
+    const gear = gearCards(build);
+    if (gear) add('Gear slots', [gear]);
+
     const targets = document.createElement('ul');
     targets.className = 'build-targets';
     for (const [key, label] of Object.entries(minimumStats)) {
@@ -94,5 +148,5 @@ const guideBuild = (() => {
     return list.children.length ? section : null;
   }
 
-  return {item, render, minimumStats, percentStats, exampleImage};
+  return {item, render, minimumStats, percentStats, exampleImage, gearSlots, mainStatSlots, slotHeading};
 })();
