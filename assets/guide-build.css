@@ -60,3 +60,7 @@
 .stat-picks:empty { display: none; }
 .stat-picks li { padding: 0.16rem 0; }
 .stat-picks button { margin-left: 0.35rem; padding: 0.1rem 0.4rem; }
+
+.guide-inline-figure { margin: 1rem 0; }
+.guide-inline-image { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+#preview .guide-body { white-space: normal; }
