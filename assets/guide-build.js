@@ -104,6 +104,43 @@ const guideBuild = (() => {
     return chip;
   }
 
+  function setGroup(ids) {
+    const group = document.createElement('div');
+    group.className = 'build-set-group';
+    const counts = new Map();
+    for (const id of ids) counts.set(id, (counts.get(id) || 0) + 1);
+    for (const [id, count] of counts) {
+      const chip = item('sets', id);
+      if (!chip) continue;
+      if (group.children.length) {
+        const plus = document.createElement('span');
+        plus.textContent = '+';
+        group.append(plus);
+      }
+      if (count > 1) chip.append(' ×' + count);
+      group.append(chip);
+    }
+    return group;
+  }
+
+  function setOptions(build) {
+    const groups = Array.isArray(build?.setOptions) ? build.setOptions.filter(Array.isArray) : [];
+    const options = document.createElement('div');
+    options.className = 'build-set-options';
+    for (const ids of groups) {
+      const group = setGroup(ids);
+      if (!group.children.length) continue;
+      if (options.children.length) {
+        const divider = document.createElement('span');
+        divider.className = 'build-set-or';
+        divider.textContent = 'OR';
+        options.append(divider);
+      }
+      options.append(group);
+    }
+    return options.children.length ? options : null;
+  }
+
   function render(build) {
     const section = document.createElement('section');
     section.className = 'guide-build';
@@ -120,10 +157,15 @@ const guideBuild = (() => {
       list.append(term, details);
     }
 
-    for (const [kind, label] of Object.entries({sets: 'Recommended sets', artifacts: 'Recommended artifacts'})) {
-      const choices = Array.isArray(build?.[kind]) ? build[kind].map(id => item(kind, id)).filter(Boolean) : [];
-      if (choices.length) add(label, choices);
+    const options = setOptions(build);
+    if (options) {
+      add('Recommended sets', [options]);
+    } else {
+      const sets = Array.isArray(build?.sets) ? build.sets.map(id => item('sets', id)).filter(Boolean) : [];
+      if (sets.length) add('Recommended sets', sets);
     }
+    const artifacts = Array.isArray(build?.artifacts) ? build.artifacts.map(id => item('artifacts', id)).filter(Boolean) : [];
+    if (artifacts.length) add('Recommended artifacts', artifacts);
 
     const priority = build?.priorityStats;
     if (typeof priority === 'string' && priority.trim()) add('Priority stats', [priority]);

@@ -1,8 +1,10 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Light E7 Studio</title><link rel="stylesheet" href="../assets/guide-build.css"><script src="../assets/build-catalog.js"></script><script src="../assets/guide-build.js"></script><style>body{margin:0;background:#111316;color:#eee;font:15px system-ui;color-scheme:dark}*{box-sizing:border-box}main{max-width:960px;margin:auto;padding:24px}a{color:#a9c4ff}label{display:block;margin:16px 0 6px;color:#b9c1cf}input,select,textarea,button{font:inherit;color:inherit;background:#20242b;border:1px solid #383e48;border-radius:6px;padding:10px}input,textarea,select{width:100%}button{cursor:pointer}button.primary{background:#a9c4ff;color:#111316}textarea{min-height:260px;resize:vertical}section{border:1px solid #30353d;border-radius:8px;padding:18px;margin:18px 0}p,small{color:#aeb5c1;line-height:1.6}.row{display:flex;gap:8px;flex-wrap:wrap}#preview{white-space:pre-wrap;overflow-wrap:anywhere}h1{letter-spacing:-1px}</style><main><a href="../">← Website</a><h1>Guide studio</h1><p>Draft locally, preview, then publish through your authenticated GitHub account. This page cannot change the public site by itself. Do not enter secrets.</p><section><label for="existing">Existing guide</label><select id="existing"><option value="">New guide</option></select><label for="title">Title</label><input id="title"><label for="category">Category</label><select id="category"><option>Hero guide</option><option>RTA strategy</option><option>Meta analysis</option><option>Gear guide</option><option>General blog post</option></select><label for="hero">Associated hero (optional)</label><select id="hero"><option value="">None</option></select><label for="summary">Short description</label><input id="summary"><fieldset id="buildFields" class="guide-build">
 <legend>Recommended build</legend>
-<label for="setChoice">Recommended sets</label>
-<div class="build-picker"><select id="setChoice"></select><button id="addSet" type="button">Add set</button></div>
-<div id="setsSelected" class="build-choices"></div>
+<h3>Recommended sets</h3>
+<p id="setHelp">Add sets that are worn together in one option. Add another option for an alternative build. Add the same set twice to show ×2.</p>
+<div id="previousSets" hidden></div>
+<div id="setOptions" aria-describedby="setHelp"></div>
+<button id="addSetOption" type="button">Add another set option</button>
 <label for="artifactSearch">Find an artifact</label>
 <input id="artifactSearch" type="search" placeholder="Search by name">
 <label for="artifactChoice">Recommended artifacts</label>
@@ -48,6 +50,86 @@ const substatFields = Object.entries(guideBuild.gearSlots).map(([key, name]) => 
   return [key, input];
 });
 const picked = {sets: [], artifacts: []};
+let setOptions = [[]];
+
+function renderSetOptions(activeIndex, activeSet) {
+  const previous = $('previousSets');
+  previous.replaceChildren();
+  previous.hidden = !picked.sets.length;
+  if (picked.sets.length) {
+    const note = document.createElement('p');
+    note.textContent = 'Previous set picks. Adding a set to an option will replace this list.';
+    previous.append(note);
+    for (const id of picked.sets) {
+      const chip = guideBuild.item('sets', id);
+      if (chip) previous.append(chip);
+    }
+  }
+
+  const container = $('setOptions');
+  container.replaceChildren();
+  setOptions.forEach((ids, index) => {
+    const group = document.createElement('fieldset');
+    group.className = 'build-set-editor';
+    const legend = document.createElement('legend');
+    legend.textContent = 'Option ' + (index + 1);
+    const controls = document.createElement('div');
+    controls.className = 'build-picker';
+    const input = document.createElement('select');
+    input.setAttribute('aria-label', legend.textContent + ' gear set');
+    for (const [id, entry] of Object.entries(buildCatalog.sets)) option(input, id, entry.name);
+    if (index === activeIndex) input.value = activeSet;
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.textContent = 'Add set';
+    add.onclick = () => {
+      if (!input.value) return;
+      ids.push(input.value);
+      picked.sets = [];
+      renderSetOptions(index, input.value);
+      draft();
+    };
+    controls.append(input, add);
+    group.append(legend, controls);
+
+    const chips = document.createElement('div');
+    chips.className = 'build-choices';
+    ids.forEach((id, position) => {
+      const chip = guideBuild.item('sets', id);
+      if (!chip) return;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = '×';
+      remove.setAttribute('aria-label', 'Remove ' + buildCatalog.sets[id].name + ' from ' + legend.textContent);
+      remove.onclick = () => {
+        ids.splice(position, 1);
+        renderSetOptions();
+        draft();
+      };
+      chip.append(remove);
+      chips.append(chip);
+    });
+    group.append(chips);
+
+    if (setOptions.length > 1) {
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = 'Remove ' + legend.textContent.toLowerCase();
+      remove.onclick = () => {
+        setOptions.splice(index, 1);
+        renderSetOptions();
+        draft();
+      };
+      group.append(remove);
+    }
+    container.append(group);
+  });
+}
+
+$('addSetOption').onclick = () => {
+  setOptions.push([]);
+  renderSetOptions();
+};
 const minimumInputs = Object.entries(guideBuild.minimumStats).map(([key, name]) => {
   const field = document.createElement('div');
   const label = document.createElement('label');
@@ -127,7 +209,6 @@ $('removeExample').onclick = () => {
   draft();
 };
 const choiceControls = {
-  sets: {select: 'setChoice', add: 'addSet'},
   artifacts: {select: 'artifactChoice', add: 'addArtifact'}
 };
 function syncBuildVisibility() {
@@ -137,6 +218,8 @@ function read() {
   const post = Object.fromEntries(fields.map(key => [key, $(key).value]));
   const build = Object.fromEntries(statFields.map(key => [key, $(key).value.trim()]));
   for (const kind of Object.keys(picked)) build[kind] = [...picked[kind]];
+  const combinations = setOptions.filter(ids => ids.length);
+  if (combinations.length) build.setOptions = combinations.map(ids => [...ids]);
   const targets = minimumInputs.filter(([, input]) => input.value !== '' && input.validity.valid)
     .map(([key, input]) => [key, input.valueAsNumber])
     .filter(([, value]) => Number.isSafeInteger(value));
@@ -164,8 +247,11 @@ function fill(post) {
   $('artifactSearch').value = '';
   for (const kind of Object.keys(picked)) {
     picked[kind] = Array.isArray(post.build?.[kind]) ? [...post.build[kind]] : [];
-    updatePicker(kind);
   }
+  setOptions = Array.isArray(post.build?.setOptions) ? post.build.setOptions.filter(Array.isArray).map(ids => [...ids]) : [];
+  if (!setOptions.length) setOptions = [[]];
+  renderSetOptions();
+  updatePicker('artifacts');
   syncBuildVisibility();
 }
 function updatePicker(kind) {
@@ -210,6 +296,7 @@ for (const [kind, {select, add}] of Object.entries(choiceControls)) {
   };
   updatePicker(kind);
 }
+renderSetOptions();
 $('artifactSearch').addEventListener('input', () => updatePicker('artifacts'));
 $('hero').addEventListener('change', syncBuildVisibility);
 $('category').addEventListener('change', syncBuildVisibility);

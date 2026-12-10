@@ -48,3 +48,10 @@
 .gear-slot textarea { min-height: 0; overflow-wrap: anywhere; }
 .gear-slot p { margin: 0.45rem 0 0.2rem; }
 .gear-slot ul { margin: 0; padding-left: 1.3rem; }
+
+.build-set-options { display: grid; gap: 0.45rem; width: 100%; }
+.build-set-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.build-set-or { color: #b9c1cf; font-size: 0.875rem; font-weight: 700; }
+.build-set-editor { min-width: 0; border: 1px solid #383e48; border-radius: 6px; padding: 0.65rem; margin: 0 0 0.6rem; }
+.build-set-editor > button { margin-top: 0.5rem; }
+#previousSets:not([hidden]) { margin: 0 0 0.75rem; }
