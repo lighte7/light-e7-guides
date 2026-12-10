@@ -1,2 +1,91 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Light E7 Studio</title><style>body{margin:0;background:#111316;color:#eee;font:15px system-ui;color-scheme:dark}*{box-sizing:border-box}main{max-width:960px;margin:auto;padding:24px}a{color:#a9c4ff}label{display:block;margin:16px 0 6px;color:#b9c1cf}input,select,textarea,button{font:inherit;color:inherit;background:#20242b;border:1px solid #383e48;border-radius:6px;padding:10px}input,textarea,select{width:100%}button{cursor:pointer}button.primary{background:#a9c4ff;color:#111316}textarea{min-height:260px;resize:vertical}section{border:1px solid #30353d;border-radius:8px;padding:18px;margin:18px 0}p,small{color:#aeb5c1;line-height:1.6}.row{display:flex;gap:8px;flex-wrap:wrap}#preview{white-space:pre-wrap;overflow-wrap:anywhere}h1{letter-spacing:-1px}</style><main><a href="../">← Website</a><h1>Guide studio</h1><p>Draft locally, preview, then publish through your authenticated GitHub account. This page cannot change the public site by itself. Do not enter secrets.</p><section><label for="existing">Existing guide</label><select id="existing"><option value="">New guide</option></select><label for="title">Title</label><input id="title"><label for="category">Category</label><select id="category"><option>Hero guide</option><option>RTA strategy</option><option>Meta analysis</option><option>Gear guide</option><option>General blog post</option></select><label for="hero">Associated hero (optional)</label><select id="hero"><option value="">None</option></select><label for="summary">Short description</label><input id="summary"><label for="body">Guide content</label><div class="row" id="toolbar"><button data-prefix="**" data-suffix="**">Bold</button><button data-prefix="*" data-suffix="*">Italic</button><button data-prefix="\n## ">Heading</button><button data-prefix="\n- ">Bullet</button><button id="insertHero">Insert hero</button></div><label for="heroSearch">Search heroes to insert</label><input id="heroSearch" placeholder="Type a hero name"><select id="heroResults" aria-label="Matching heroes"></select><textarea id="body"></textarea><small>Formatting is saved as Markdown text. Public article rendering may differ from this preview.</small><div class="row"><button id="save">Save local draft</button><button id="show">Preview</button><button id="prepare" class="primary" disabled>Prepare publication</button><button id="reset">New guide</button></div><p id="status" role="status">Loading current content…</p></section><section id="previewBox" hidden><h2>Preview</h2><div id="preview"></div></section><section id="publishBox" hidden><h2>Publish to website</h2><p>Copy the prepared content, open GitHub, replace the entire content.json file, and commit changes. Only authorized GitHub users can commit. If anyone else has updated the site since preparation, prepare again before committing.</p><div class="row"><button id="copy">Copy prepared content</button><a href="https://github.com/lighte7/light-e7-guides/edit/main/content.json" target="_blank" rel="noopener">Open GitHub editor ↗</a></div><label for="output">Prepared content (backup)</label><textarea id="output" readonly></textarea></section></main><script>
-const $=id=>document.getElementById(id);let data=null,editing='';const fields=['title','category','hero','summary','body'];const key='light-e7-guide-draft-v1';function read(){return Object.fromEntries(fields.map(k=>[k,$(k).value]))}function fill(p){fields.forEach(k=>{$(k).value=p[k]|| (k==='category'?'Hero guide':'')})}function status(s){$('status').textContent=s}function option(select,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)}function draft(){try{localStorage.setItem(key,JSON.stringify({editing,...read()}));status('Draft saved in this browser.')}catch{status('Local storage unavailable.')}}async function load(){const r=await fetch('../content.json',{cache:'no-store'});if(!r.ok)throw Error('Content unavailable');return r.json()}load().then(d=>{data=d;d.heroes.forEach(h=>option($('hero'),h.id,h.name));d.posts.forEach(p=>option($('existing'),p.id,p.title));try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){editing=saved.editing||'';$('existing').value=editing;fill(saved)}}catch{}$('prepare').disabled=false;status('Ready. Drafts stay on this device until you publish.');}).catch(e=>status(e.message));$('existing').onchange=()=>{editing=$('existing').value;fill(data?.posts.find(p=>p.id===editing)||{});$('publishBox').hidden=true};$('reset').onclick=()=>{editing='';$('existing').value='';fill({});$('publishBox').hidden=true;status('New guide ready.')};$('save').onclick=draft;$('show').onclick=()=>{const p=read();$('preview').textContent=p.title+'\n'+p.category+'\n\n'+p.summary+'\n\n'+p.body;$('previewBox').hidden=false};$('prepare').onclick=async()=>{const p=read();if(!p.title.trim()||!p.body.trim()){status('Enter a title and guide content.');return}try{const fresh=await load();const id=editing||p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now();const old=fresh.posts.find(x=>x.id===id);const post={...old,...p,id};fresh.posts=[post,...fresh.posts.filter(x=>x.id!==id)];$('output').value=JSON.stringify(fresh,null,2);$('publishBox').hidden=false;status('Prepared. Follow the publishing steps below.')}catch(e){status(e.message)}};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('output').value);status('Copied. Open GitHub to commit.')}catch{$('output').select();status('Select and copy the prepared content manually.')}};const body=$('body');function insert(a,b=''){const start=body.selectionStart,end=body.selectionEnd;body.setRangeText(a+body.value.slice(start,end)+b,start,end,'end');body.focus();draft()}$('toolbar').querySelectorAll('[data-prefix]').forEach(b=>b.onclick=()=>insert(b.dataset.prefix.replace(/\\n/g,'\n'),b.dataset.suffix||''));function searchHeroes(){const q=$('heroSearch').value.toLowerCase();$('heroResults').replaceChildren();(data?.heroes||[]).filter(h=>h.name.toLowerCase().includes(q)).slice(0,40).forEach(h=>option($('heroResults'),h.id,h.name))}$('heroSearch').oninput=searchHeroes;$('insertHero').onclick=()=>{const h=data?.heroes.find(h=>h.id===$('heroResults').value);if(h)insert(h.name);else status('Search for a hero first.')};let timer;fields.forEach(k=>$(k).addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(draft,500)}));</script></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Light E7 Studio</title><link rel="stylesheet" href="../assets/guide-build.css"><script src="../assets/build-catalog.js"></script><script src="../assets/guide-build.js"></script><style>body{margin:0;background:#111316;color:#eee;font:15px system-ui;color-scheme:dark}*{box-sizing:border-box}main{max-width:960px;margin:auto;padding:24px}a{color:#a9c4ff}label{display:block;margin:16px 0 6px;color:#b9c1cf}input,select,textarea,button{font:inherit;color:inherit;background:#20242b;border:1px solid #383e48;border-radius:6px;padding:10px}input,textarea,select{width:100%}button{cursor:pointer}button.primary{background:#a9c4ff;color:#111316}textarea{min-height:260px;resize:vertical}section{border:1px solid #30353d;border-radius:8px;padding:18px;margin:18px 0}p,small{color:#aeb5c1;line-height:1.6}.row{display:flex;gap:8px;flex-wrap:wrap}#preview{white-space:pre-wrap;overflow-wrap:anywhere}h1{letter-spacing:-1px}</style><main><a href="../">← Website</a><h1>Guide studio</h1><p>Draft locally, preview, then publish through your authenticated GitHub account. This page cannot change the public site by itself. Do not enter secrets.</p><section><label for="existing">Existing guide</label><select id="existing"><option value="">New guide</option></select><label for="title">Title</label><input id="title"><label for="category">Category</label><select id="category"><option>Hero guide</option><option>RTA strategy</option><option>Meta analysis</option><option>Gear guide</option><option>General blog post</option></select><label for="hero">Associated hero (optional)</label><select id="hero"><option value="">None</option></select><label for="summary">Short description</label><input id="summary"><fieldset id="buildFields" class="guide-build">
+<legend>Recommended build</legend>
+<label for="setChoice">Recommended sets</label>
+<div class="build-picker"><select id="setChoice"></select><button id="addSet" type="button">Add set</button></div>
+<div id="setsSelected" class="build-choices"></div>
+<label for="artifactSearch">Find an artifact</label>
+<input id="artifactSearch" type="search" placeholder="Search by name">
+<label for="artifactChoice">Recommended artifacts</label>
+<div class="build-picker"><select id="artifactChoice"></select><button id="addArtifact" type="button">Add artifact</button></div>
+<div id="artifactsSelected" class="build-choices"></div>
+<label for="priorityStats">Priority stats</label>
+<input id="priorityStats" placeholder="e.g. Speed > Effectiveness > HP%">
+<div class="build-stats">
+  <div><label for="necklace">Necklace main stat</label><input id="necklace" placeholder="e.g. Critical Hit Damage"></div>
+  <div><label for="ring">Ring main stat</label><input id="ring" placeholder="e.g. Effectiveness"></div>
+  <div><label for="boots">Boots main stat</label><input id="boots" placeholder="e.g. Speed"></div>
+</div>
+<small>Set icons via <a href="https://github.com/fribbels/Fribbels-Epic-7-Optimizer">Fribbels</a>. Artifact artwork via <a href="https://e7codex.com/">E7 Codex</a>.</small>
+</fieldset><label for="body">Guide content</label><div class="row" id="toolbar"><button data-prefix="**" data-suffix="**">Bold</button><button data-prefix="*" data-suffix="*">Italic</button><button data-prefix="\n## ">Heading</button><button data-prefix="\n- ">Bullet</button><button id="insertHero">Insert hero</button></div><label for="heroSearch">Search heroes to insert</label><input id="heroSearch" placeholder="Type a hero name"><select id="heroResults" aria-label="Matching heroes"></select><textarea id="body"></textarea><small>Formatting is saved as Markdown text. Public article rendering may differ from this preview.</small><div class="row"><button id="save">Save local draft</button><button id="show">Preview</button><button id="prepare" class="primary" disabled>Prepare publication</button><button id="reset">New guide</button></div><p id="status" role="status">Loading current content…</p></section><section id="previewBox" hidden><h2>Preview</h2><div id="preview"></div></section><section id="publishBox" hidden><h2>Publish to website</h2><p>Copy the prepared content, open GitHub, replace the entire content.json file, and commit changes. Only authorized GitHub users can commit. If anyone else has updated the site since preparation, prepare again before committing.</p><div class="row"><button id="copy">Copy prepared content</button><a href="https://github.com/lighte7/light-e7-guides/edit/main/content.json" target="_blank" rel="noopener">Open GitHub editor ↗</a></div><label for="output">Prepared content (backup)</label><textarea id="output" readonly></textarea></section></main><script>
+const $=id=>document.getElementById(id);let data=null,editing='';const fields=['title','category','hero','summary','body'];const key='light-e7-guide-draft-v1';const statFields = ['priorityStats', 'necklace', 'ring', 'boots'];
+const picked = {sets: [], artifacts: []};
+const choiceControls = {
+  sets: {select: 'setChoice', add: 'addSet'},
+  artifacts: {select: 'artifactChoice', add: 'addArtifact'}
+};
+function syncBuildVisibility() {
+  $('buildFields').hidden = $('category').value !== 'Hero guide' && !$('hero').value;
+}
+function read() {
+  const post = Object.fromEntries(fields.map(key => [key, $(key).value]));
+  const build = Object.fromEntries(statFields.map(key => [key, $(key).value.trim()]));
+  for (const kind of Object.keys(picked)) build[kind] = [...picked[kind]];
+  post.build = Object.values(build).some(value => value.length) ? build : null;
+  return post;
+}
+function fill(post) {
+  fields.forEach(key => { $(key).value = post[key] || (key === 'category' ? 'Hero guide' : ''); });
+  statFields.forEach(key => { $(key).value = post.build?.[key] || ''; });
+  $('artifactSearch').value = '';
+  for (const kind of Object.keys(picked)) {
+    picked[kind] = Array.isArray(post.build?.[kind]) ? [...post.build[kind]] : [];
+    updatePicker(kind);
+  }
+  syncBuildVisibility();
+}
+function updatePicker(kind) {
+  const {select, add} = choiceControls[kind];
+  const input = $(select);
+  const previous = input.value;
+  const search = kind === 'artifacts' ? $('artifactSearch').value.trim().toLowerCase() : '';
+  input.replaceChildren();
+  const candidates = Object.entries(buildCatalog[kind]).filter(([id, entry]) =>
+    !picked[kind].includes(id) && entry.name.toLowerCase().includes(search)
+  );
+  candidates.forEach(([id, entry]) => option(input, id, entry.name));
+  if (candidates.some(([id]) => id === previous)) input.value = previous;
+  if (!candidates.length) option(input, '', 'No matches');
+  $(add).disabled = !candidates.length;
+
+  const chips = $(kind + 'Selected');
+  chips.replaceChildren();
+  for (const id of picked[kind]) {
+    const chip = guideBuild.item(kind, id);
+    if (!chip) continue;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', 'Remove ' + buildCatalog[kind][id].name);
+    remove.onclick = () => {
+      picked[kind] = picked[kind].filter(value => value !== id);
+      updatePicker(kind);
+      draft();
+    };
+    chip.append(remove);
+    chips.append(chip);
+  }
+}
+for (const [kind, {select, add}] of Object.entries(choiceControls)) {
+  $(add).onclick = () => {
+    const id = $(select).value;
+    if (!id || picked[kind].includes(id)) return;
+    picked[kind].push(id);
+    updatePicker(kind);
+    draft();
+  };
+  updatePicker(kind);
+}
+$('artifactSearch').addEventListener('input', () => updatePicker('artifacts'));
+$('hero').addEventListener('change', syncBuildVisibility);
+$('category').addEventListener('change', syncBuildVisibility);
+function status(s){$('status').textContent=s}function option(select,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)}function draft(){try{localStorage.setItem(key,JSON.stringify({editing,...read()}));status('Draft saved in this browser.')}catch{status('Local storage unavailable.')}}async function load(){const r=await fetch('../content.json',{cache:'no-store'});if(!r.ok)throw Error('Content unavailable');return r.json()}load().then(d=>{data=d;d.heroes.forEach(h=>option($('hero'),h.id,h.name));d.posts.forEach(p=>option($('existing'),p.id,p.title));try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){editing=saved.editing||'';$('existing').value=editing;fill(saved)}}catch{}$('prepare').disabled=false;status('Ready. Drafts stay on this device until you publish.');}).catch(e=>status(e.message));$('existing').onchange=()=>{editing=$('existing').value;fill(data?.posts.find(p=>p.id===editing)||{});$('publishBox').hidden=true};$('reset').onclick=()=>{editing='';$('existing').value='';fill({});$('publishBox').hidden=true;status('New guide ready.')};$('save').onclick=draft;$('show').onclick=()=>{const p=read();const preview=$('preview');preview.textContent=p.title+'\n'+p.category+'\n\n'+p.summary;const build=guideBuild.render(p.build);if(build)preview.append(build);preview.append('\n\n'+p.body);$('previewBox').hidden=false};$('prepare').onclick=async()=>{const p=read();if(!p.title.trim()||(!p.body.trim()&&!p.build)){status('Enter a title and add guide content or a recommended build.');return}try{const fresh=await load();const id=editing||p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now();const old=fresh.posts.find(x=>x.id===id);const post={...old,...p,id};if(!post.build)delete post.build;fresh.posts=[post,...fresh.posts.filter(x=>x.id!==id)];$('output').value=JSON.stringify(fresh,null,2);$('publishBox').hidden=false;status('Prepared. Follow the publishing steps below.')}catch(e){status(e.message)}};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('output').value);status('Copied. Open GitHub to commit.')}catch{$('output').select();status('Select and copy the prepared content manually.')}};const body=$('body');function insert(a,b=''){const start=body.selectionStart,end=body.selectionEnd;body.setRangeText(a+body.value.slice(start,end)+b,start,end,'end');body.focus();draft()}$('toolbar').querySelectorAll('[data-prefix]').forEach(b=>b.onclick=()=>insert(b.dataset.prefix.replace(/\\n/g,'\n'),b.dataset.suffix||''));function searchHeroes(){const q=$('heroSearch').value.toLowerCase();$('heroResults').replaceChildren();(data?.heroes||[]).filter(h=>h.name.toLowerCase().includes(q)).slice(0,40).forEach(h=>option($('heroResults'),h.id,h.name))}$('heroSearch').oninput=searchHeroes;$('insertHero').onclick=()=>{const h=data?.heroes.find(h=>h.id===$('heroResults').value);if(h)insert(h.name);else status('Search for a hero first.')};let timer;[...fields,...statFields].forEach(k=>$(k).addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(draft,500)}));</script></html>

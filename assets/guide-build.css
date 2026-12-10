@@ -1,0 +1,25 @@
+.guide-build {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid #383e48;
+  border-radius: 8px;
+  white-space: normal;
+}
+.guide-build h2 { margin: 0 0 0.75rem; }
+.guide-build dl { margin: 0; display: grid; gap: 0.5rem; }
+.guide-build dt { color: #b9c1cf; font-weight: 600; }
+.guide-build dd { margin: 0 0 0.45rem; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.build-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #242932;
+  border-radius: 6px;
+  padding: 0.2rem 0.55rem;
+}
+.build-icon { flex: 0 0 40px; width: 40px; height: 40px; background-repeat: no-repeat; }
+.build-picker { display: flex; align-items: stretch; gap: 0.5rem; }
+.build-picker select { min-width: 0; }
+.build-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.build-choices button { padding: 0.35rem 0.55rem; }
+.build-stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 190px),1fr)); gap: 0 0.75rem; }
