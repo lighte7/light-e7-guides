@@ -7,6 +7,30 @@ const guideBuild = (() => {
     boots: 'Boots main stat'
   };
 
+  const minimumStats = {
+    attack: 'Attack',
+    health: 'HP',
+    defense: 'Defense',
+    speed: 'Speed',
+    criticalChance: 'Critical Hit Chance',
+    criticalDamage: 'Critical Hit Damage',
+    effectiveness: 'Effectiveness',
+    resistance: 'Effect Resistance'
+  };
+  const percentStats = new Set(['criticalChance', 'criticalDamage', 'effectiveness', 'resistance']);
+
+  function exampleImage(source) {
+    if (typeof source !== 'string' || source.length > 230000 ||
+        !/^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(source)) return null;
+    const image = document.createElement('img');
+    image.className = 'build-example';
+    image.alt = 'Example build showing in-game gear and stats';
+    image.src = source;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    return image;
+  }
+
   function item(kind, id) {
     const entry = Object.hasOwn(buildCatalog[kind], id) ? buildCatalog[kind][id] : null;
     if (!entry) return null;
@@ -52,8 +76,23 @@ const guideBuild = (() => {
       const value = build?.[key];
       if (typeof value === 'string' && value.trim()) add(label, [value]);
     }
+    const targets = document.createElement('ul');
+    targets.className = 'build-targets';
+    for (const [key, label] of Object.entries(minimumStats)) {
+      const value = build?.minimumStats?.[key];
+      if (!Number.isSafeInteger(value) || value < 0) continue;
+      const target = document.createElement('li');
+      target.className = 'build-item';
+      const number = value.toLocaleString('en-US');
+      target.textContent = label + ' ' + number + (percentStats.has(key) ? '%' : '') + '+';
+      targets.append(target);
+    }
+    if (targets.children.length) add('Recommended minimum stats', [targets]);
+
+    const image = exampleImage(build?.exampleImage);
+    if (image) add('Example build', [image]);
     return list.children.length ? section : null;
   }
 
-  return {item, render};
+  return {item, render, minimumStats, percentStats, exampleImage};
 })();

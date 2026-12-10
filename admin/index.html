@@ -15,10 +15,96 @@
   <div><label for="ring">Ring main stat</label><input id="ring" placeholder="e.g. Effectiveness"></div>
   <div><label for="boots">Boots main stat</label><input id="boots" placeholder="e.g. Speed"></div>
 </div>
+<h3>Recommended minimum stats</h3>
+<p>Fill in the stats you want players to aim for. Leave the rest blank.</p>
+<div id="minimumStats" class="build-stats"></div>
+<label for="exampleFile">Example build screenshot</label>
+<input id="exampleFile" type="file" accept="image/png,image/jpeg,image/webp">
+<small>PNG, JPEG, or WebP up to 10 MB. The editor compresses the screenshot before saving it with the guide.</small>
+<div id="examplePreview"></div>
+<button id="removeExample" type="button" hidden>Remove screenshot</button>
 <small>Set icons via <a href="https://github.com/fribbels/Fribbels-Epic-7-Optimizer">Fribbels</a>. Artifact artwork via <a href="https://e7codex.com/">E7 Codex</a>.</small>
 </fieldset><label for="body">Guide content</label><div class="row" id="toolbar"><button data-prefix="**" data-suffix="**">Bold</button><button data-prefix="*" data-suffix="*">Italic</button><button data-prefix="\n## ">Heading</button><button data-prefix="\n- ">Bullet</button><button id="insertHero">Insert hero</button></div><label for="heroSearch">Search heroes to insert</label><input id="heroSearch" placeholder="Type a hero name"><select id="heroResults" aria-label="Matching heroes"></select><textarea id="body"></textarea><small>Formatting is saved as Markdown text. Public article rendering may differ from this preview.</small><div class="row"><button id="save">Save local draft</button><button id="show">Preview</button><button id="prepare" class="primary" disabled>Prepare publication</button><button id="reset">New guide</button></div><p id="status" role="status">Loading current content…</p></section><section id="previewBox" hidden><h2>Preview</h2><div id="preview"></div></section><section id="publishBox" hidden><h2>Publish to website</h2><p>Copy the prepared content, open GitHub, replace the entire content.json file, and commit changes. Only authorized GitHub users can commit. If anyone else has updated the site since preparation, prepare again before committing.</p><div class="row"><button id="copy">Copy prepared content</button><a href="https://github.com/lighte7/light-e7-guides/edit/main/content.json" target="_blank" rel="noopener">Open GitHub editor ↗</a></div><label for="output">Prepared content (backup)</label><textarea id="output" readonly></textarea></section></main><script>
 const $=id=>document.getElementById(id);let data=null,editing='';const fields=['title','category','hero','summary','body'];const key='light-e7-guide-draft-v1';const statFields = ['priorityStats', 'necklace', 'ring', 'boots'];
 const picked = {sets: [], artifacts: []};
+const minimumInputs = Object.entries(guideBuild.minimumStats).map(([key, name]) => {
+  const field = document.createElement('div');
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  input.id = 'minimum-' + key;
+  input.type = 'number';
+  input.min = '0';
+  input.step = '1';
+  label.htmlFor = input.id;
+  label.textContent = name + (guideBuild.percentStats.has(key) ? ' (%)' : '');
+  field.append(label, input);
+  $('minimumStats').append(field);
+  return [key, input];
+});
+let exampleSource = '';
+let imageRequest = 0;
+let processingImage = false;
+
+function showExample(source) {
+  const image = guideBuild.exampleImage(source);
+  exampleSource = image ? source : '';
+  $('examplePreview').replaceChildren(...(image ? [image] : []));
+  $('removeExample').hidden = !image && !processingImage;
+}
+
+async function compressExample(file) {
+  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) {
+    throw new Error('Choose a PNG, JPEG, or WebP screenshot up to 10 MB.');
+  }
+  const bitmap = await createImageBitmap(file);
+  try {
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d', {alpha: false});
+    for (const [dimension, quality] of [[1280, 0.87], [1280, 0.74], [1024, 0.72], [800, 0.65]]) {
+      const scale = Math.min(1, dimension / Math.max(bitmap.width, bitmap.height));
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const source = canvas.toDataURL('image/webp', quality);
+      if (guideBuild.exampleImage(source)) return source;
+    }
+    throw new Error('This screenshot is too large after compression. Try cropping it to the build panel.');
+  } finally {
+    bitmap.close();
+  }
+}
+
+$('exampleFile').onchange = async () => {
+  const file = $('exampleFile').files[0];
+  if (!file) return;
+  const request = ++imageRequest;
+  processingImage = true;
+  $('removeExample').hidden = false;
+  status('Preparing screenshot…');
+  try {
+    const source = await compressExample(file);
+    if (request !== imageRequest) return;
+    processingImage = false;
+    showExample(source);
+    draft();
+  } catch (error) {
+    if (request !== imageRequest) return;
+    status(error instanceof DOMException ? 'Could not read this screenshot.' : error.message);
+  } finally {
+    if (request === imageRequest) {
+      processingImage = false;
+      $('exampleFile').value = '';
+      $('removeExample').hidden = !exampleSource;
+    }
+  }
+};
+$('removeExample').onclick = () => {
+  imageRequest++;
+  processingImage = false;
+  $('exampleFile').value = '';
+  showExample('');
+  draft();
+};
 const choiceControls = {
   sets: {select: 'setChoice', add: 'addSet'},
   artifacts: {select: 'artifactChoice', add: 'addArtifact'}
@@ -30,12 +116,22 @@ function read() {
   const post = Object.fromEntries(fields.map(key => [key, $(key).value]));
   const build = Object.fromEntries(statFields.map(key => [key, $(key).value.trim()]));
   for (const kind of Object.keys(picked)) build[kind] = [...picked[kind]];
-  post.build = Object.values(build).some(value => value.length) ? build : null;
+  const targets = minimumInputs.filter(([, input]) => input.value !== '' && input.validity.valid)
+    .map(([key, input]) => [key, input.valueAsNumber])
+    .filter(([, value]) => Number.isSafeInteger(value));
+  if (targets.length) build.minimumStats = Object.fromEntries(targets);
+  if (exampleSource) build.exampleImage = exampleSource;
+  post.build = targets.length || Object.values(build).some(value => value.length) ? build : null;
   return post;
 }
 function fill(post) {
   fields.forEach(key => { $(key).value = post[key] || (key === 'category' ? 'Hero guide' : ''); });
   statFields.forEach(key => { $(key).value = post.build?.[key] || ''; });
+  for (const [key, input] of minimumInputs) input.value = post.build?.minimumStats?.[key] ?? '';
+  imageRequest++;
+  processingImage = false;
+  $('exampleFile').value = '';
+  showExample(post.build?.exampleImage);
   $('artifactSearch').value = '';
   for (const kind of Object.keys(picked)) {
     picked[kind] = Array.isArray(post.build?.[kind]) ? [...post.build[kind]] : [];
@@ -88,4 +184,14 @@ for (const [kind, {select, add}] of Object.entries(choiceControls)) {
 $('artifactSearch').addEventListener('input', () => updatePicker('artifacts'));
 $('hero').addEventListener('change', syncBuildVisibility);
 $('category').addEventListener('change', syncBuildVisibility);
-function status(s){$('status').textContent=s}function option(select,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)}function draft(){try{localStorage.setItem(key,JSON.stringify({editing,...read()}));status('Draft saved in this browser.')}catch{status('Local storage unavailable.')}}async function load(){const r=await fetch('../content.json',{cache:'no-store'});if(!r.ok)throw Error('Content unavailable');return r.json()}load().then(d=>{data=d;d.heroes.forEach(h=>option($('hero'),h.id,h.name));d.posts.forEach(p=>option($('existing'),p.id,p.title));try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){editing=saved.editing||'';$('existing').value=editing;fill(saved)}}catch{}$('prepare').disabled=false;status('Ready. Drafts stay on this device until you publish.');}).catch(e=>status(e.message));$('existing').onchange=()=>{editing=$('existing').value;fill(data?.posts.find(p=>p.id===editing)||{});$('publishBox').hidden=true};$('reset').onclick=()=>{editing='';$('existing').value='';fill({});$('publishBox').hidden=true;status('New guide ready.')};$('save').onclick=draft;$('show').onclick=()=>{const p=read();const preview=$('preview');preview.textContent=p.title+'\n'+p.category+'\n\n'+p.summary;const build=guideBuild.render(p.build);if(build)preview.append(build);preview.append('\n\n'+p.body);$('previewBox').hidden=false};$('prepare').onclick=async()=>{const p=read();if(!p.title.trim()||(!p.body.trim()&&!p.build)){status('Enter a title and add guide content or a recommended build.');return}try{const fresh=await load();const id=editing||p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now();const old=fresh.posts.find(x=>x.id===id);const post={...old,...p,id};if(!post.build)delete post.build;fresh.posts=[post,...fresh.posts.filter(x=>x.id!==id)];$('output').value=JSON.stringify(fresh,null,2);$('publishBox').hidden=false;status('Prepared. Follow the publishing steps below.')}catch(e){status(e.message)}};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('output').value);status('Copied. Open GitHub to commit.')}catch{$('output').select();status('Select and copy the prepared content manually.')}};const body=$('body');function insert(a,b=''){const start=body.selectionStart,end=body.selectionEnd;body.setRangeText(a+body.value.slice(start,end)+b,start,end,'end');body.focus();draft()}$('toolbar').querySelectorAll('[data-prefix]').forEach(b=>b.onclick=()=>insert(b.dataset.prefix.replace(/\\n/g,'\n'),b.dataset.suffix||''));function searchHeroes(){const q=$('heroSearch').value.toLowerCase();$('heroResults').replaceChildren();(data?.heroes||[]).filter(h=>h.name.toLowerCase().includes(q)).slice(0,40).forEach(h=>option($('heroResults'),h.id,h.name))}$('heroSearch').oninput=searchHeroes;$('insertHero').onclick=()=>{const h=data?.heroes.find(h=>h.id===$('heroResults').value);if(h)insert(h.name);else status('Search for a hero first.')};let timer;[...fields,...statFields].forEach(k=>$(k).addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(draft,500)}));</script></html>
+function status(s){$('status').textContent=s}function option(select,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)}function draft(){try{localStorage.setItem(key,JSON.stringify({editing,...read()}));status('Draft saved in this browser.')}catch{status('Local storage unavailable.')}}async function load(){const r=await fetch('../content.json',{cache:'no-store'});if(!r.ok)throw Error('Content unavailable');return r.json()}load().then(d=>{data=d;d.heroes.forEach(h=>option($('hero'),h.id,h.name));d.posts.forEach(p=>option($('existing'),p.id,p.title));try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){editing=saved.editing||'';$('existing').value=editing;fill(saved)}}catch{}$('prepare').disabled=false;status('Ready. Drafts stay on this device until you publish.');}).catch(e=>status(e.message));$('existing').onchange=()=>{editing=$('existing').value;fill(data?.posts.find(p=>p.id===editing)||{});$('publishBox').hidden=true};$('reset').onclick=()=>{editing='';$('existing').value='';fill({});$('publishBox').hidden=true;status('New guide ready.')};$('save').onclick=draft;$('show').onclick=()=>{const p=read();const preview=$('preview');preview.textContent=p.title+'\n'+p.category+'\n\n'+p.summary;const build=guideBuild.render(p.build);if(build)preview.append(build);preview.append('\n\n'+p.body);$('previewBox').hidden=false};$('prepare').onclick=async()=>{
+  if (processingImage) { status('Wait for the screenshot to finish processing.'); return; }
+  const invalidTarget = minimumInputs.find(([, input]) =>
+    !input.validity.valid || (input.value !== '' && !Number.isSafeInteger(input.valueAsNumber))
+  );
+  if (invalidTarget) {
+    invalidTarget[1].focus();
+    status('Enter a non-negative whole number for each minimum stat.');
+    return;
+  }
+  const p=read();if(!p.title.trim()||(!p.body.trim()&&!p.build)){status('Enter a title and add guide content or a recommended build.');return}try{const fresh=await load();const id=editing||p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now();const old=fresh.posts.find(x=>x.id===id);const post={...old,...p,id};if(!post.build)delete post.build;fresh.posts=[post,...fresh.posts.filter(x=>x.id!==id)];$('output').value=JSON.stringify(fresh,null,2);$('publishBox').hidden=false;status('Prepared. Follow the publishing steps below.')}catch(e){status(e.message)}};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('output').value);status('Copied. Open GitHub to commit.')}catch{$('output').select();status('Select and copy the prepared content manually.')}};const body=$('body');function insert(a,b=''){const start=body.selectionStart,end=body.selectionEnd;body.setRangeText(a+body.value.slice(start,end)+b,start,end,'end');body.focus();draft()}$('toolbar').querySelectorAll('[data-prefix]').forEach(b=>b.onclick=()=>insert(b.dataset.prefix.replace(/\\n/g,'\n'),b.dataset.suffix||''));function searchHeroes(){const q=$('heroSearch').value.toLowerCase();$('heroResults').replaceChildren();(data?.heroes||[]).filter(h=>h.name.toLowerCase().includes(q)).slice(0,40).forEach(h=>option($('heroResults'),h.id,h.name))}$('heroSearch').oninput=searchHeroes;$('insertHero').onclick=()=>{const h=data?.heroes.find(h=>h.id===$('heroResults').value);if(h)insert(h.name);else status('Search for a hero first.')};let timer;[...fields.map($),...statFields.map($),...minimumInputs.map(([,input])=>input)].forEach(input=>input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(draft,500)}));</script></html>
