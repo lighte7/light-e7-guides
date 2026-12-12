@@ -142,7 +142,7 @@ const guideBuild = (() => {
     return options.children.length ? options : null;
   }
 
-  function render(build) {
+  function render(build, hero) {
     const section = document.createElement('section');
     section.className = 'guide-build';
     const heading = document.createElement('h2');
@@ -199,6 +199,22 @@ const guideBuild = (() => {
       targets.append(target);
     }
     if (targets.children.length) add('Minimum stats', [targets]);
+
+    if (gear && hero?.name && /^[a-z0-9_-]+$/i.test(hero.id)) {
+      const center = document.createElement('div');
+      center.className = 'gear-hero';
+      const portrait = document.createElement('img');
+      portrait.alt = '';
+      portrait.width = portrait.height = 112;
+      portrait.addEventListener('error', () => portrait.remove());
+      portrait.src = new URL('portraits/' + hero.id + '.webp', base).href;
+      const name = document.createElement('strong');
+      name.textContent = hero.name;
+      center.append(portrait, name);
+      if (targets.children.length) center.append(targets.closest('dl'));
+      if (!overview.children.length) overview.remove();
+      gear.prepend(center);
+    }
 
     const image = exampleImage(build?.exampleImage);
     if (image) add('Example build', [image]);
