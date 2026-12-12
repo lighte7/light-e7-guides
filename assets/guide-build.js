@@ -23,6 +23,14 @@ const guideBuild = (() => {
     return heading;
   }
 
+  const statLabels = new Map(Object.entries({
+    'HP FLAT':'Flat HP', 'ATK FLAT':'Flat ATK', 'DEF FLAT':'Flat DEF',
+    SPEED:'Speed', 'EFF RES':'Eff Res', EFF:'Eff', CRIT:'Crit', CDMG:'Crit Dmg'
+  }));
+  function statLabel(value) {
+    return statLabels.get(value.trim().toUpperCase()) || value.trim();
+  }
+
   function gearCards(build) {
     const cards = document.createElement('div');
     cards.className = 'gear-slot-grid';
@@ -33,10 +41,12 @@ const guideBuild = (() => {
       card.dataset.slot = key;
       card.append(slotHeading(key));
 
-      const mainStat = mainStatSlots.has(key) ? build?.[key] : null;
+      const fixed = {weapon:'Attack', helmet:'Health', armor:'Defense'}[key];
+      if (fixed && !build?.substats?.[key]?.some?.(v => typeof v === 'string' && v.trim())) continue;
+      const mainStat = fixed || build?.[key];
       if (typeof mainStat === 'string' && mainStat.trim()) {
         const main = document.createElement('p');
-        main.textContent = 'Main stat: ' + mainStat;
+        main.textContent = statLabel(mainStat);
         card.append(main);
         hasDetails = true;
       }
@@ -44,15 +54,14 @@ const guideBuild = (() => {
       const values = build?.substats?.[key];
       const substats = Array.isArray(values) ? values.filter(value => typeof value === 'string' && value.trim()) : [];
       if (substats.length) {
-        const label = document.createElement('p');
-        label.textContent = 'Ideal substats';
         const list = document.createElement('ul');
         for (const substat of substats) {
           const item = document.createElement('li');
-          item.textContent = substat;
+          item.textContent = statLabel(substat);
           list.append(item);
         }
-        card.append(label, list);
+        list.setAttribute('aria-label', 'Ideal substats');
+        card.append(list);
         hasDetails = true;
       }
 
@@ -160,12 +169,13 @@ const guideBuild = (() => {
       const details = document.createElement('dd');
       details.append(...value);
       group.append(term, details);
+      if (label === 'Priority stats') group.className = 'build-priority';
       if (label === 'Equipment' || label === 'Example build') {
         group.className = label === 'Equipment' ? 'build-equipment' : 'build-sample';
         list.append(group);
       } else {
         if (!overview.parentNode) list.prepend(overview);
-        if (label === 'Minimum stats') overview.prepend(group);
+        if (label === 'Minimum Recommended') overview.prepend(group);
         else overview.append(group);
       }
     }
@@ -181,7 +191,7 @@ const guideBuild = (() => {
     if (artifacts.length) add('Artifacts', artifacts);
 
     const priority = build?.priorityStats;
-    if (typeof priority === 'string' && priority.trim()) add('Priority stats', [priority]);
+    if (typeof priority === 'string' && priority.trim()) add('Priority stats', [priority.split(/[>›]/).map(statLabel).join('  ›  ')]);
     const gear = gearCards(build);
     if (gear) add('Equipment', [gear]);
 
@@ -198,7 +208,7 @@ const guideBuild = (() => {
       target.append(label, amount);
       targets.append(target);
     }
-    if (targets.children.length) add('Minimum stats', [targets]);
+    if (targets.children.length) add('Minimum Recommended', [targets]);
 
     if (gear && hero?.name && /^[a-z0-9_-]+$/i.test(hero.id)) {
       const center = document.createElement('div');
