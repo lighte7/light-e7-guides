@@ -30,6 +30,7 @@ const guideBuild = (() => {
     for (const key of Object.keys(gearSlots)) {
       const card = document.createElement('section');
       card.className = 'gear-slot';
+      card.dataset.slot = key;
       card.append(slotHeading(key));
 
       const mainStat = mainStatSlots.has(key) ? build?.[key] : null;
@@ -55,15 +56,15 @@ const guideBuild = (() => {
         hasDetails = true;
       }
 
-      cards.append(card);
+      if (card.children.length > 1) cards.append(card);
     }
     return hasDetails ? cards : null;
   }
 
   const minimumStats = {
     attack: 'Attack',
-    health: 'HP',
     defense: 'Defense',
+    health: 'Health',
     speed: 'Speed',
     criticalChance: 'Critical Hit Chance',
     criticalDamage: 'Critical Hit Damage',
@@ -146,31 +147,43 @@ const guideBuild = (() => {
     section.className = 'guide-build';
     const heading = document.createElement('h2');
     heading.textContent = 'Recommended build';
-    const list = document.createElement('dl');
+    const list = document.createElement('div');
+    list.className = 'build-layout';
+    const overview = document.createElement('div');
+    overview.className = 'build-overview';
     section.append(heading, list);
 
     function add(label, value) {
+      const group = document.createElement('dl');
       const term = document.createElement('dt');
       term.textContent = label;
       const details = document.createElement('dd');
       details.append(...value);
-      list.append(term, details);
+      group.append(term, details);
+      if (label === 'Equipment' || label === 'Example build') {
+        group.className = label === 'Equipment' ? 'build-equipment' : 'build-sample';
+        list.append(group);
+      } else {
+        if (!overview.parentNode) list.prepend(overview);
+        if (label === 'Minimum stats') overview.prepend(group);
+        else overview.append(group);
+      }
     }
 
     const options = setOptions(build);
     if (options) {
-      add('Recommended sets', [options]);
+      add('Gear sets', [options]);
     } else {
       const sets = Array.isArray(build?.sets) ? build.sets.map(id => item('sets', id)).filter(Boolean) : [];
-      if (sets.length) add('Recommended sets', sets);
+      if (sets.length) add('Gear sets', sets);
     }
     const artifacts = Array.isArray(build?.artifacts) ? build.artifacts.map(id => item('artifacts', id)).filter(Boolean) : [];
-    if (artifacts.length) add('Recommended artifacts', artifacts);
+    if (artifacts.length) add('Artifacts', artifacts);
 
     const priority = build?.priorityStats;
     if (typeof priority === 'string' && priority.trim()) add('Priority stats', [priority]);
     const gear = gearCards(build);
-    if (gear) add('Gear slots', [gear]);
+    if (gear) add('Equipment', [gear]);
 
     const targets = document.createElement('ul');
     targets.className = 'build-targets';
@@ -180,10 +193,12 @@ const guideBuild = (() => {
       const target = document.createElement('li');
       target.className = 'build-item';
       const number = value.toLocaleString('en-US');
-      target.textContent = label + ' ' + number + (percentStats.has(key) ? '%' : '') + '+';
+      const amount = document.createElement('strong');
+      amount.textContent = number + (percentStats.has(key) ? '%' : '') + '+';
+      target.append(label, amount);
       targets.append(target);
     }
-    if (targets.children.length) add('Recommended minimum stats', [targets]);
+    if (targets.children.length) add('Minimum stats', [targets]);
 
     const image = exampleImage(build?.exampleImage);
     if (image) add('Example build', [image]);
