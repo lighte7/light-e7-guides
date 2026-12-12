@@ -64,3 +64,36 @@
 .guide-inline-figure { margin: 1rem 0; }
 .guide-inline-image { display: block; max-width: 100%; height: auto; border-radius: 6px; }
 #preview .guide-body { white-space: normal; }
+
+/* Shared article and live preview */
+article:has(.guide-build) { max-width: 1000px; margin-inline: auto; }
+article:has(.guide-build) .guide-body { max-width: 74ch; }
+.guide-build {
+  container-type: inline-size;
+  background: radial-gradient(ellipse at top right,#223a60,transparent 58%),#101927;
+  border: 1px solid #394e69; border-radius: 15px;
+  padding: clamp(12px,2vw,24px); line-height: 1.45;
+  color: #f5f8ff; font: 15px/1.45 system-ui,sans-serif; overflow-wrap: anywhere;
+}
+.guide-build h2 { font-size: 1.5rem; padding-bottom: 12px; border-bottom: 1px solid #ffffff26; margin-bottom: 18px; }
+.build-layout,.build-overview { display: grid; gap: 20px; align-items: start; grid-template-columns: minmax(0,1fr); }
+.guide-build dl { min-width: 0; grid-template-columns: minmax(0,1fr); }
+.guide-build dt { color: #f7cd85; font: 700 12px/1.5 system-ui; text-transform: uppercase; letter-spacing: .1em; }
+.guide-build dd { margin: 0; min-width: 0; }
+.guide-build .build-item { background: #ffffff0b; border: 1px solid #ffffff16; max-width: 100%; }
+.guide-build .build-targets { width: 100%; display: block; }
+.guide-build .build-targets li { display: flex; justify-content: space-between; padding: 6px 0; color: #c6d4e8; background: none; border: 0; border-bottom: 1px solid #ffffff14; border-radius: 0; }
+.build-targets strong { color: #fff; font-variant-numeric: tabular-nums; }
+.guide-build .gear-slot { background: #101c30dc; border-color: #405673; padding: 12px; }
+.guide-build .gear-slot-heading { font-size: 1rem; color: white; }
+.guide-build .gear-slot p { color: #9ccaff; font-size: .88rem; line-height: 1.4; }
+.guide-build .gear-slot ul { padding: 0; list-style: none; font-size: .9rem; color: #d6e0f1; }
+.guide-build .gear-slot-icon { border-radius: 6px; box-shadow: 0 0 0 1px #b2925f; background-color: #302231; }
+.build-sample { grid-column: 1/-1; }
+@container (min-width: 370px) {
+  .guide-build .gear-slot-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .guide-build .gear-slot-grid:has(> :nth-child(6)) { grid-template-rows: repeat(3,auto); grid-auto-flow: column; }
+}
+@container (min-width: 690px) {
+  .build-layout:has(.build-overview):has(.build-equipment) { grid-template-columns: minmax(245px, 34%) minmax(0,1fr); gap: 24px; }
+}
