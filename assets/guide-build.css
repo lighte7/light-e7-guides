@@ -164,3 +164,20 @@ article:has(.guide-build) .guide-body { max-width: 74ch; }
   .build-overview dd,.guide-build .build-set-options { justify-content:space-between; }
   .build-overview .build-priority dd { justify-content:center; }
 }
+
+.build-stat-columns {
+  display: grid;
+  width: 100%;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+.build-stat-columns .build-set-group { justify-content: flex-start; }
+#gameplayTips textarea { min-height: 5rem; }
+.gameplay-tips {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+.gameplay-tips > div { padding: 14px; border: 1px solid #30445f; background: #121f33; border-radius: 10px; }
+.gameplay-tips h3 { margin: 0; color: #f3c981; font-size: 1rem; }
+.gameplay-tips p { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; color: #d4e1f2; }

@@ -151,6 +151,7 @@ const guideBuild = (() => {
     return options.children.length ? options : null;
   }
 
+  const tipLabels = {whenToPick: 'When to Pick', goodAgainst: 'Good Against', weakAgainst: 'Weak Against'};
   function render(build, hero) {
     const section = document.createElement('section');
     section.className = 'guide-build';
@@ -195,20 +196,42 @@ const guideBuild = (() => {
     const gear = gearCards(build);
     if (gear) add('Equipment', [gear]);
 
-    const targets = document.createElement('ul');
-    targets.className = 'build-targets';
-    for (const [key, label] of Object.entries(minimumStats)) {
-      const value = build?.minimumStats?.[key];
-      if (!Number.isSafeInteger(value) || value < 0) continue;
-      const target = document.createElement('li');
-      target.className = 'build-item';
-      const number = value.toLocaleString('en-US');
-      const amount = document.createElement('strong');
-      amount.textContent = number + (percentStats.has(key) ? '%' : '') + '+';
-      target.append(label, amount);
-      targets.append(target);
+    function statList(stats) {
+      const targets = document.createElement('ul');
+      targets.className = 'build-targets';
+      for (const [key, label] of Object.entries(minimumStats)) {
+        const value = stats?.[key];
+        if (!Number.isSafeInteger(value) || value < 0) continue;
+        const target = document.createElement('li');
+        target.className = 'build-item';
+        const number = value.toLocaleString('en-US');
+        const amount = document.createElement('strong');
+        amount.textContent = number + (percentStats.has(key) ? '%' : '') + '+';
+        target.append(label, amount);
+        targets.append(target);
+      }
+      return targets;
     }
-    if (targets.children.length) add('Minimum Recommended', [targets]);
+    let singleTargets;
+    if (Array.isArray(build?.optionStats) && Array.isArray(build.setOptions)) {
+      const columns = document.createElement('div');
+      columns.className = 'build-stat-columns';
+      build.setOptions.forEach((ids, index) => {
+        if (!Array.isArray(ids) || !ids.length) return;
+        const targets = statList(build.optionStats[index]);
+        if (!targets.children.length) return;
+        const column = document.createElement('div');
+        column.append(setGroup(ids), targets);
+        columns.append(column);
+      });
+      if (columns.children.length) add('Minimum Recommended', [columns]);
+    } else {
+      const targets = statList(build?.minimumStats);
+      if (targets.children.length) {
+        add('Minimum Recommended', [targets]);
+        singleTargets = targets.closest('dl');
+      }
+    }
 
     if (gear && hero?.name && /^[a-z0-9_-]+$/i.test(hero.id)) {
       const center = document.createElement('div');
@@ -221,15 +244,35 @@ const guideBuild = (() => {
       const name = document.createElement('strong');
       name.textContent = hero.name;
       center.append(portrait, name);
-      if (targets.children.length) center.append(targets.closest('dl'));
+      if (singleTargets) center.append(singleTargets);
       if (!overview.children.length) overview.remove();
       gear.prepend(center);
     }
 
     const image = exampleImage(build?.exampleImage);
     if (image) add('Example build', [image]);
+    const tips = document.createElement('div');
+    tips.className = 'gameplay-tips';
+    for (const [key, title] of Object.entries(tipLabels)) {
+      const value = build?.gameplayTips?.[key];
+      if (typeof value !== 'string' || !value.trim()) continue;
+      const card = document.createElement('div');
+      const label = document.createElement('h3');
+      const body = document.createElement('p');
+      label.textContent = title;
+      body.textContent = value.trim();
+      card.append(label, body);
+      tips.append(card);
+    }
+    if (tips.children.length) {
+      if (!list.children.length) section.replaceChildren();
+      const title = document.createElement('h2');
+      title.textContent = 'Gameplay Tips';
+      section.append(title, tips);
+      return section;
+    }
     return list.children.length ? section : null;
   }
 
-  return {item, render, minimumStats, percentStats, exampleImage, gearSlots, mainStatSlots, slotHeading};
+  return {item, render, tipLabels, minimumStats, percentStats, exampleImage, gearSlots, mainStatSlots, slotHeading};
 })();
