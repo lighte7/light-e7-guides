@@ -212,7 +212,6 @@ const guideBuild = (() => {
       }
       return targets;
     }
-    let singleTargets;
     if (Array.isArray(build?.optionStats) && Array.isArray(build.setOptions)) {
       const columns = document.createElement('div');
       columns.className = 'build-stat-columns';
@@ -232,8 +231,10 @@ const guideBuild = (() => {
     } else {
       const targets = statList(build?.minimumStats);
       if (targets.children.length) {
-        add('Recommended Sets and Stats', [targets]);
-        singleTargets = targets.closest('dl');
+        const setsPanel = options?.closest('dl');
+        if (setsPanel) setsPanel.remove();
+        targets.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));column-gap:24px';
+        add(options ? 'Recommended Sets and Stats' : 'Recommended Stats', options ? [options, targets] : [targets]);
       }
     }
 
@@ -261,7 +262,6 @@ const guideBuild = (() => {
       heading.textContent = 'Ideal Gear and Substats';
       heading.style.cssText = 'margin:0;text-align:center;text-wrap:balance;color:#e9bd77;font-size:1rem;line-height:1.3';
       center.append(heading, portrait);
-      if (singleTargets) center.append(singleTargets);
       if (!overview.children.length) overview.remove();
       gear.prepend(center);
     }
