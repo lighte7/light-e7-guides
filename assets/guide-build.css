@@ -181,3 +181,22 @@ article:has(.guide-build) .guide-body { max-width: 74ch; }
 .gameplay-tips > div { padding: 14px; border: 1px solid #30445f; background: #121f33; border-radius: 10px; }
 .gameplay-tips h3 { margin: 0; color: #f3c981; font-size: 1rem; }
 .gameplay-tips p { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; color: #d4e1f2; }
+
+header.hero-banner {
+  display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap;
+  gap:24px; margin:18px 0; padding:clamp(18px,4vw,32px);
+  color:#f5f8ff; border:1px solid #344964; border-radius:14px;
+  background:radial-gradient(ellipse at 14% 0%,#28496b88,transparent 65%),linear-gradient(115deg,#152842,#101a2b);
+  white-space:normal; line-height:1.45; text-align:left;
+}
+.hero-banner > img { width:116px; height:116px; border-radius:50%; border:2px solid #edcc90; padding:4px; background:#101b2c; box-shadow:0 6px 24px #030d1d66 }
+.hero-banner > div {flex:1 1 285px;min-width:0;overflow-wrap:anywhere;display:grid;gap:10px}
+.hero-banner h1 {margin:0;font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.035em;text-wrap:balance}
+.hero-banner .hero-meta {color:#b9d8ff;font-size:13px;font-weight:650;letter-spacing:.045em}
+.hero-meta span {margin-left:12px;color:#f6cd79}
+.hero-badges {display:flex;gap:7px;flex-wrap:wrap}
+.hero-badges span {border-radius:6px;background:#284367;color:#dfedff;font-size:13px;font-weight:650;padding:4px 9px}
+.hero-badges .recommended {background:#392f21;color:#ffda91}
+.hero-banner p {margin:0;white-space:pre-line;color:#d6e0ef}
+.hero-banner small {font-size:13px;color:#afc2dd}
+@media(max-width:600px){header.hero-banner{justify-content:center;text-align:center;gap:16px}.hero-banner > img{width:88px;height:88px}.hero-badges{justify-content:center}}

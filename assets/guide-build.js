@@ -277,5 +277,39 @@ const guideBuild = (() => {
     return list.children.length ? section : null;
   }
 
-  return {item, render, tipLabels, minimumStats, percentStats, exampleImage, gearSlots, mainStatSlots, slotHeading};
+  function banner(post, hero, tiers) {
+    if (!hero || post.category !== 'Hero guide') return null;
+    const panel = document.createElement('header');
+    panel.className = 'hero-banner';
+    const portrait = document.createElement('img');
+    portrait.alt = '';
+    portrait.src = new URL('portraits/' + encodeURIComponent(hero.id) + '.webp', base).href;
+    portrait.onerror = () => portrait.remove();
+    const copy = document.createElement('div');
+    panel.append(portrait, copy);
+    function line(tag, text, parent = copy) {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      parent.append(el);
+      return el;
+    }
+    const meta = line('div', [hero.element, hero.class].filter(Boolean).join('  ·  '));
+    meta.className = 'hero-meta';
+    if (hero.rarity) line('span', '★'.repeat(hero.rarity), meta);
+    line('h1', hero.name);
+    const badges = document.createElement('div');
+    badges.className = 'hero-badges';
+    const rank = tiers?.rows?.find(row => row.ids.includes(hero.id));
+    if (rank) line('span', rank.tier === 'TIER 0' ? 'Tier 0' : rank.tier ? rank.tier + ' Tier' : rank.label, badges);
+    if (tiers?.standardBuilds?.includes(hero.id)) line('span', '★ Recommended for Standard RTA', badges).className = 'recommended';
+    if (badges.children.length) copy.append(badges);
+    const title = post.title?.trim();
+    const normalize = value => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (title && !normalize(hero.name).endsWith(normalize(title))) line('strong', title);
+    if (post.summary?.trim()) line('p', post.summary);
+    line('small', 'Written by Light');
+    return panel;
+  }
+
+  return {banner, item, render, tipLabels, minimumStats, percentStats, exampleImage, gearSlots, mainStatSlots, slotHeading};
 })();
