@@ -257,12 +257,10 @@ const guideBuild = (() => {
         portrait.referrerPolicy = 'no-referrer';
         portrait.src = 'https://e7codex.com/assets/' + artId + '/pose.webp';
       } else portrait.src = fallback;
-      const name = document.createElement('strong');
-      name.textContent = hero.name;
       const heading = document.createElement('h3');
       heading.textContent = 'Ideal Gear and Substats';
       heading.style.cssText = 'margin:0;text-align:center;text-wrap:balance;color:#e9bd77;font-size:1rem;line-height:1.3';
-      center.append(heading, portrait, name);
+      center.append(heading, portrait);
       if (singleTargets) center.append(singleTargets);
       if (!overview.children.length) overview.remove();
       gear.prepend(center);
