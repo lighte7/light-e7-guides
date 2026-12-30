@@ -268,9 +268,25 @@ const guideBuild = (() => {
 
     const image = exampleImage(build?.exampleImage);
     if (image) add('Example build', [image]);
+    function notesSection(title) {
+      const block = document.createElement('section');
+      block.className = 'guide-notes';
+      const heading = document.createElement('h2');
+      heading.textContent = title;
+      block.append(heading);
+      section.append(block);
+      return block;
+    }
+    const notes = build?.gameplayTips?.buildArtifactNotes;
+    if (typeof notes === 'string' && notes.trim()) {
+      const body = document.createElement('p');
+      body.textContent = notes.trim();
+      notesSection(tipLabels.buildArtifactNotes).append(body);
+    }
     const tips = document.createElement('div');
     tips.className = 'gameplay-tips';
     for (const [key, title] of Object.entries(tipLabels)) {
+      if (key === 'buildArtifactNotes') continue;
       const value = build?.gameplayTips?.[key];
       if (typeof value !== 'string' || !value.trim()) continue;
       const card = document.createElement('div');
@@ -281,14 +297,12 @@ const guideBuild = (() => {
       card.append(label, body);
       tips.append(card);
     }
-    if (tips.children.length) {
-      if (!list.children.length) section.replaceChildren();
-      const title = document.createElement('h2');
-      title.textContent = 'Gameplay Tips';
-      section.append(title, tips);
-      return section;
+    if (tips.children.length) notesSection('Gameplay Notes').append(tips);
+    if (!list.children.length) {
+      heading.remove();
+      list.remove();
     }
-    return list.children.length ? section : null;
+    return section.children.length ? section : null;
   }
 
   function banner(post, hero, tiers) {

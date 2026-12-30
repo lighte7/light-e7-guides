@@ -29,7 +29,7 @@
 <div id="examplePreview"></div>
 <button id="removeExample" type="button" hidden>Remove screenshot</button>
 <small>Set and gear slot icons via <a href="https://github.com/fribbels/Fribbels-Epic-7-Optimizer">Fribbels</a>. Artifact artwork via <a href="https://e7codex.com/">E7 Codex</a>.</small>
-<h3>Gameplay Tips</h3>
+
 <div id="gameplayTips"></div>
 </fieldset><label for="body">Guide content</label><div class="row" id="toolbar"><button data-prefix="**" data-suffix="**">Bold</button><button data-prefix="*" data-suffix="*">Italic</button><button data-prefix="\n## ">Heading</button><button data-prefix="\n- ">Bullet</button><button id="insertHero">Insert hero</button><button id="insertImage" type="button">Insert image</button><input id="inlineImageFile" type="file" accept="image/png,image/jpeg,image/webp" hidden></div><label for="heroSearch">Search heroes to insert</label><input id="heroSearch" placeholder="Type a hero name"><select id="heroResults" aria-label="Matching heroes"></select><small>Paste a screenshot at the cursor with Ctrl+V or ⌘V.</small><textarea id="body"></textarea><small>Images appear at their marker in the guide. Use Preview to check the layout.</small><div class="row"><button id="save">Save local draft</button><button id="show">Preview</button><button id="prepare" class="primary" disabled>Prepare publication</button><button id="reset">New guide</button></div><p id="status" role="status">Loading current content…</p></section><section id="previewBox" hidden><h2>Preview</h2><div id="preview"></div></section><section id="publishBox" hidden><h2>Publish to website</h2><p>Copy the prepared content, open GitHub, replace the entire content.json file, and commit changes. Only authorized GitHub users can commit. If anyone else has updated the site since preparation, prepare again before committing.</p><div class="row"><button id="copy">Copy prepared content</button><a href="https://github.com/lighte7/light-e7-guides/edit/main/content.json" target="_blank" rel="noopener">Open GitHub editor ↗</a></div><label for="output">Prepared content (backup)</label><textarea id="output" readonly></textarea></section><section id="standardBuildEditor">
 <h2>Standard RTA build recommendations</h2>
@@ -398,7 +398,18 @@ const tipInputs = Object.entries(guideBuild.tipLabels).map(([key, title]) => {
   input.rows = 3;
   label.htmlFor = input.id;
   label.textContent = title;
-  $('gameplayTips').append(label, input);
+  if (key === 'buildArtifactNotes') {
+    const heading = document.createElement('h3');
+    heading.append(label);
+    $('gameplayTips').append(heading, input);
+  } else {
+    if (key === 'whenToPick') {
+      const heading = document.createElement('h3');
+      heading.textContent = 'Gameplay Notes';
+      $('gameplayTips').append(heading);
+    }
+    $('gameplayTips').append(label, input);
+  }
   return [key, input];
 });
 function read(isDraft = false) {

@@ -180,7 +180,7 @@ article:has(.guide-build) .guide-body { max-width: 74ch; }
 }
 .gameplay-tips > div { padding: 14px; border: 1px solid #30445f; background: #121f33; border-radius: 10px; }
 .gameplay-tips h3 { margin: 0; color: #f3c981; font-size: 1rem; }
-.gameplay-tips p { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; color: #d4e1f2; }
+.guide-notes > p, .gameplay-tips p { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; color: #d4e1f2; }
 
 header.hero-banner {
   display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap;
@@ -218,3 +218,7 @@ header.hero-banner {
   object-fit:cover; object-position:left center;
   transform:scale(1.2); transform-origin:left center;
 }
+
+.guide-build .guide-notes { padding:0; border:0; background:none; margin:22px 0 0; }
+.guide-build .guide-notes h2 { font-size:1.25rem; margin:0 0 12px; padding-bottom:8px; }
+.guide-notes > p { padding:14px; border:1px solid #30445f; background:#121f33; border-radius:10px; }
