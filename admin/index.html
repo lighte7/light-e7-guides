@@ -3,7 +3,7 @@
 .standard-picks label{display:flex;align-items:center;gap:0.45rem;margin:0;padding:0.25rem 0}
 .standard-picks input{width:auto}
 .standard-tier{margin:0.65rem 0;border:1px solid #383e48;border-radius:6px;padding:0.65rem}
-</style><main><a href="../">← Website</a><h1>Guide studio</h1><a href="#standardBuildEditor">Edit Standard RTA recommendations</a><p>Draft locally, preview, then publish through your authenticated GitHub account. This page cannot change the public site by itself. Do not enter secrets.</p><section><label for="existing">Existing guide</label><select id="existing"><option value="">New guide</option></select><label for="title">Title</label><input id="title"><label for="category">Category</label><select id="category"><option>Hero guide</option><option>RTA strategy</option><option>Meta analysis</option><option>Gear guide</option><option>General blog post</option></select><label for="hero">Associated hero (optional)</label><select id="hero"><option value="">None</option></select><label for="summary">Short description</label><input id="summary"><fieldset id="buildFields" class="guide-build">
+#pasteBuild{border:1px dashed #829ab5;border-radius:8px;padding:14px;text-align:center;cursor:pointer;margin:8px 0}#pasteBuild:focus{outline:2px solid #8ad5ff;background:#19354b}</style><main><a href="../">← Website</a><h1>Guide studio</h1><a href="#standardBuildEditor">Edit Standard RTA recommendations</a><p>Draft locally, preview, then publish through your authenticated GitHub account. This page cannot change the public site by itself. Do not enter secrets.</p><section><label for="existing">Existing guide</label><select id="existing"><option value="">New guide</option></select><label for="title">Title</label><input id="title"><label for="category">Category</label><select id="category"><option>Hero guide</option><option>RTA strategy</option><option>Meta analysis</option><option>Gear guide</option><option>General blog post</option></select><label for="hero">Associated hero (optional)</label><select id="hero"><option value="">None</option></select><label for="summary">Short description</label><input id="summary"><fieldset id="buildFields" class="guide-build">
 <legend>Recommended build</legend>
 <h3>Recommended sets</h3>
 <p id="setHelp">Add sets that are worn together in one option. Add another option for an alternative build. Add the same set twice to show ×2.</p>
@@ -23,6 +23,7 @@
 <p>Enter targets for each gear set option. Blank stats stay hidden.</p>
 <div id="minimumStats"></div>
 <label for="exampleFile">Example build screenshot</label>
+<div id="pasteBuild" tabindex="0" role="group" aria-label="Paste build screenshot">Click here, then press Ctrl+V or ⌘V to paste a build screenshot</div>
 <input id="exampleFile" type="file" accept="image/png,image/jpeg,image/webp">
 <small>PNG, JPEG, or WebP up to 10 MB. The editor compresses the screenshot before saving it with the guide.</small>
 <div id="examplePreview"></div>
@@ -30,7 +31,7 @@
 <small>Set and gear slot icons via <a href="https://github.com/fribbels/Fribbels-Epic-7-Optimizer">Fribbels</a>. Artifact artwork via <a href="https://e7codex.com/">E7 Codex</a>.</small>
 <h3>Gameplay Tips</h3>
 <div id="gameplayTips"></div>
-</fieldset><label for="body">Guide content</label><div class="row" id="toolbar"><button data-prefix="**" data-suffix="**">Bold</button><button data-prefix="*" data-suffix="*">Italic</button><button data-prefix="\n## ">Heading</button><button data-prefix="\n- ">Bullet</button><button id="insertHero">Insert hero</button><button id="insertImage" type="button">Insert image</button><input id="inlineImageFile" type="file" accept="image/png,image/jpeg,image/webp" hidden></div><label for="heroSearch">Search heroes to insert</label><input id="heroSearch" placeholder="Type a hero name"><select id="heroResults" aria-label="Matching heroes"></select><textarea id="body"></textarea><small>Images appear at their marker in the guide. Use Preview to check the layout.</small><div class="row"><button id="save">Save local draft</button><button id="show">Preview</button><button id="prepare" class="primary" disabled>Prepare publication</button><button id="reset">New guide</button></div><p id="status" role="status">Loading current content…</p></section><section id="previewBox" hidden><h2>Preview</h2><div id="preview"></div></section><section id="publishBox" hidden><h2>Publish to website</h2><p>Copy the prepared content, open GitHub, replace the entire content.json file, and commit changes. Only authorized GitHub users can commit. If anyone else has updated the site since preparation, prepare again before committing.</p><div class="row"><button id="copy">Copy prepared content</button><a href="https://github.com/lighte7/light-e7-guides/edit/main/content.json" target="_blank" rel="noopener">Open GitHub editor ↗</a></div><label for="output">Prepared content (backup)</label><textarea id="output" readonly></textarea></section><section id="standardBuildEditor">
+</fieldset><label for="body">Guide content</label><div class="row" id="toolbar"><button data-prefix="**" data-suffix="**">Bold</button><button data-prefix="*" data-suffix="*">Italic</button><button data-prefix="\n## ">Heading</button><button data-prefix="\n- ">Bullet</button><button id="insertHero">Insert hero</button><button id="insertImage" type="button">Insert image</button><input id="inlineImageFile" type="file" accept="image/png,image/jpeg,image/webp" hidden></div><label for="heroSearch">Search heroes to insert</label><input id="heroSearch" placeholder="Type a hero name"><select id="heroResults" aria-label="Matching heroes"></select><small>Paste a screenshot at the cursor with Ctrl+V or ⌘V.</small><textarea id="body"></textarea><small>Images appear at their marker in the guide. Use Preview to check the layout.</small><div class="row"><button id="save">Save local draft</button><button id="show">Preview</button><button id="prepare" class="primary" disabled>Prepare publication</button><button id="reset">New guide</button></div><p id="status" role="status">Loading current content…</p></section><section id="previewBox" hidden><h2>Preview</h2><div id="preview"></div></section><section id="publishBox" hidden><h2>Publish to website</h2><p>Copy the prepared content, open GitHub, replace the entire content.json file, and commit changes. Only authorized GitHub users can commit. If anyone else has updated the site since preparation, prepare again before committing.</p><div class="row"><button id="copy">Copy prepared content</button><a href="https://github.com/lighte7/light-e7-guides/edit/main/content.json" target="_blank" rel="noopener">Open GitHub editor ↗</a></div><label for="output">Prepared content (backup)</label><textarea id="output" readonly></textarea></section><section id="standardBuildEditor">
 <h2>Standard RTA build recommendations</h2>
 <p>Check the ranked heroes you recommend building for Standard RTA.</p>
 <div id="standardBuildRanks"></div>
@@ -275,9 +276,9 @@ $('insertImage').onclick = () => {
   bodyBeforeUpload = $('body').value;
   $('inlineImageFile').click();
 };
-$('inlineImageFile').onchange = async () => {
+$('inlineImageFile').onchange = () => addInlineImage($('inlineImageFile').files[0]);
+async function addInlineImage(file) {
   const input = $('inlineImageFile');
-  const file = input.files[0];
   if (!file) return;
   const request = ++inlineImageRequest;
   processingInlineImage = true;
@@ -338,8 +339,23 @@ async function compressImage(file) {
   }
 }
 
-$('exampleFile').onchange = async () => {
-  const file = $('exampleFile').files[0];
+$('pasteBuild').onclick = () => $('pasteBuild').focus();
+function pasteScreenshot(event) {
+  const file = Array.from(event.clipboardData?.files || []).find(item => item.type.startsWith('image/'));
+  if (!file) return;
+  event.preventDefault();
+  if (event.currentTarget === $('body')) {
+    if (processingInlineImage) return status('Wait for the current image to finish, then paste again.');
+    inlinePosition = $('body').selectionEnd;
+    bodyBeforeUpload = $('body').value;
+    addInlineImage(file);
+  } else {
+    addBuildScreenshot(file);
+  }
+}
+for (const id of ['body', 'pasteBuild', 'exampleFile']) $(id).addEventListener('paste', pasteScreenshot);
+$('exampleFile').onchange = () => addBuildScreenshot($('exampleFile').files[0]);
+async function addBuildScreenshot(file) {
   if (!file) return;
   const request = ++imageRequest;
   processingImage = true;
