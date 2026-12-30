@@ -387,6 +387,13 @@
       "rarity": 3
     },
     {
+      "id": "azure-blood-dancer-ravi",
+      "name": "Azure Blood Dancer Ravi",
+      "element": "Ice",
+      "class": "Thief",
+      "rarity": 5
+    },
+    {
       "id": "baal-sezan",
       "gameId": "c1015",
       "name": "Baal & Sezan",
@@ -2083,6 +2090,14 @@
       "rarity": 5
     },
     {
+      "id": "nil",
+      "name": "Nil",
+      "element": "Earth",
+      "class": "Soul Weaver",
+      "gameId": "c1189",
+      "rarity": 5
+    },
+    {
       "id": "notos",
       "gameId": "c2181",
       "name": "Notos",
@@ -2192,6 +2207,14 @@
       "name": "Politis",
       "element": "Fire",
       "class": "Mage",
+      "rarity": 5
+    },
+    {
+      "id": "psyche",
+      "name": "Psyche",
+      "element": "Aether",
+      "class": "Knight",
+      "gameId": "c2188",
       "rarity": 5
     },
     {
@@ -3164,7 +3187,7 @@
   },
   "heroSource": "https://github.com/CeciliaBot/CeciliaBot.github.io/blob/master/data/HeroDatabase.json",
   "tierList": {
-    "title": "LIGHT_E7'S EARLY SEASON TIER LIST",
+    "title": "LIGHT_E7'S EARLY SEASON TIER LIST — NIL & PSYCHE PATCH",
     "rows": [
       {
         "tier": "TIER 0",
@@ -3173,37 +3196,42 @@
           "lady-of-the-scales",
           "lisette",
           "rhianna-and-luciella",
-          "school-nurse-yulha"
+          "school-nurse-yulha",
+          "psyche"
         ]
       },
       {
         "tier": "S",
         "label": "CORE UNITS",
         "ids": [
+          "nil",
           "bunny-girl-mafia-yufine",
           "bunny-girl-maid-cecilia",
+          "perfumer-byblis",
+          "shepherd-of-the-dark-diene",
           "belian",
           "aubade-ludwig",
           "aube",
-          "shepherd-of-the-dark-diene",
           "estelle",
-          "perfumer-byblis",
-          "boss-arunka",
           "uncharted-pioneer-politis",
+          "eye-of-the-abyss-fumyr",
           "notos",
           "harsetti",
           "rinak",
           "ruele-of-light",
           "salome",
           "tidal-rift-elvira",
-          "new-moon-luna"
+          "new-moon-luna",
+          "sea-phantom-politis",
+          "monarch-of-the-sword-iseria",
+          "azure-blood-dancer-ravi"
         ]
       },
       {
         "tier": "A",
         "label": "COMMON PICKS",
         "ids": [
-          "eye-of-the-abyss-fumyr",
+          "boss-arunka",
           "bunny-girl-great-detective-moro",
           "dark-corvus",
           "genesis-ras",
@@ -3212,7 +3240,6 @@
           "schniel",
           "desert-jewel-basar",
           "chaos-sect-axe",
-          "monarch-of-the-sword-iseria",
           "haru",
           "mei-lin",
           "spirit-eye-celine",
@@ -3228,40 +3255,39 @@
           "young-senya",
           "silvertide-christy",
           "hellion-lua",
-          "bystander-hwayoung"
+          "bystander-hwayoung",
+          "death-dealer-ray",
+          "lone-crescent-bellona",
+          "maid-chloe",
+          "fallen-cecilia",
+          "swift-flagbearer-sigret",
+          "witch-of-the-mere-tenebria",
+          "setsuka"
         ]
       },
       {
         "tier": "B",
         "label": "RARE PICKS",
         "ids": [
-          "sea-phantom-politis",
-          "death-dealer-ray",
           "fern",
           "aram",
           "architect-laika",
           "disciplinary-prefect-aria",
-          "setsuka",
           "renoa",
-          "lone-wolf-peira",
           "sage-baal-sezan",
-          "lone-crescent-bellona",
           "politis",
-          "witch-of-the-mere-tenebria",
+          "lone-wolf-peira",
           "infinite-horizon-achates",
           "moon-bunny-dominiel",
           "little-queen-charlotte",
-          "swift-flagbearer-sigret",
           "tori",
           "abyssal-yufine",
           "afternoon-soak-flan",
           "argent-waves-hwayoung",
           "elena",
           "elvira",
-          "fallen-cecilia",
           "festive-eda",
           "last-rider-krau",
-          "maid-chloe",
           "urban-shadow-choux",
           "crimson-armin",
           "wretched-rose",
@@ -3337,6 +3363,22 @@
       "infinite-horizon-achates",
       "moon-bunny-dominiel",
       "zio"
-    ]
+    ],
+    "previous": {
+      "psyche": "New",
+      "nil": "New",
+      "eye-of-the-abyss-fumyr": "A",
+      "sea-phantom-politis": "B",
+      "monarch-of-the-sword-iseria": "A",
+      "azure-blood-dancer-ravi": "New",
+      "boss-arunka": "S",
+      "death-dealer-ray": "B",
+      "lone-crescent-bellona": "B",
+      "maid-chloe": "B",
+      "fallen-cecilia": "B",
+      "swift-flagbearer-sigret": "B",
+      "witch-of-the-mere-tenebria": "B",
+      "setsuka": "B"
+    }
   }
 }
