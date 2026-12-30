@@ -151,7 +151,7 @@ const guideBuild = (() => {
     return options.children.length ? options : null;
   }
 
-  const tipLabels = {whenToPick: 'When to Pick', goodAgainst: 'Good Against', weakAgainst: 'Weak Against', buildArtifactNotes: 'Build and Artifact Notes'};
+  const tipLabels = {buildArtifactNotes: 'Build and Artifact Notes', whenToPick: 'When to Pick', goodAgainst: 'Good Against', weakAgainst: 'Weak Against'};
   function render(build, hero) {
     const section = document.createElement('section');
     section.className = 'guide-build';
