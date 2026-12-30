@@ -176,7 +176,7 @@ const guideBuild = (() => {
         list.append(group);
       } else {
         if (!overview.parentNode) list.prepend(overview);
-        if (label === 'Minimum Recommended') overview.prepend(group);
+        if (label === 'Recommended Sets and Stats') overview.prepend(group);
         else overview.append(group);
       }
     }
@@ -225,14 +225,14 @@ const guideBuild = (() => {
         columns.append(column);
       });
       if (columns.children.length) {
-        add('Minimum Recommended', [columns]);
+        add('Recommended Sets and Stats', [columns]);
         const count = build.setOptions.filter(ids => Array.isArray(ids) && ids.length).length;
         if (options && columns.children.length === count) options.closest('dl').remove();
       }
     } else {
       const targets = statList(build?.minimumStats);
       if (targets.children.length) {
-        add('Minimum Recommended', [targets]);
+        add('Recommended Sets and Stats', [targets]);
         singleTargets = targets.closest('dl');
       }
     }
