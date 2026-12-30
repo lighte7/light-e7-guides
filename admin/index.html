@@ -3,7 +3,7 @@
 .standard-picks label{display:flex;align-items:center;gap:0.45rem;margin:0;padding:0.25rem 0}
 .standard-picks input{width:auto}
 .standard-tier{margin:0.65rem 0;border:1px solid #383e48;border-radius:6px;padding:0.65rem}
-#pasteBuild{border:1px dashed #829ab5;border-radius:8px;padding:14px;text-align:center;cursor:pointer;margin:8px 0}#pasteBuild:focus{outline:2px solid #8ad5ff;background:#19354b}</style><main><a href="../">← Website</a><h1>Guide studio</h1><a href="#standardBuildEditor">Edit Standard RTA recommendations</a><p>Draft locally, preview, then publish through your authenticated GitHub account. This page cannot change the public site by itself. Do not enter secrets.</p><section><label for="existing">Existing guide</label><select id="existing"><option value="">New guide</option></select><label for="title">Title</label><input id="title"><label for="category">Category</label><select id="category"><option>Hero guide</option><option>RTA strategy</option><option>Meta analysis</option><option>Gear guide</option><option>General blog post</option></select><label for="hero">Associated hero (optional)</label><select id="hero"><option value="">None</option></select><label for="summary">Short description</label><input id="summary"><fieldset id="buildFields" class="guide-build">
+#pasteBuild{border:1px dashed #829ab5;border-radius:8px;padding:14px;text-align:center;cursor:pointer;margin:8px 0}#pasteBuild:focus{outline:2px solid #8ad5ff;background:#19354b}</style><main><a href="../">← Website</a><h1>Guide studio</h1><a href="#standardBuildEditor">Edit Standard RTA recommendations</a><p>Draft locally, preview, then publish through your authenticated GitHub account. This page cannot change the public site by itself. Do not enter secrets.</p><section><label for="existing">Existing guide</label><select id="existing"><option value="">New guide</option></select><button type="button" id="startNew" disabled>Start blank guide</button><label for="title">Title</label><input id="title"><label for="category">Category</label><select id="category"><option>Hero guide</option><option>RTA strategy</option><option>Meta analysis</option><option>Gear guide</option><option>General blog post</option></select><label for="hero">Associated hero (optional)</label><select id="hero"><option value="">None</option></select><label for="summary">Short description</label><input id="summary"><fieldset id="buildFields" class="guide-build">
 <legend>Recommended build</legend>
 <h3>Recommended sets</h3>
 <p id="setHelp">Add sets that are worn together in one option. Add another option for an alternative build. Add the same set twice to show ×2.</p>
@@ -38,7 +38,8 @@
 <button id="prepareStandardBuilds" type="button" class="primary" disabled>Prepare tier-list update</button>
 <p id="standardBuildStatus" role="status">Loading ranked heroes…</p>
 </section></main><script>
-const $=id=>document.getElementById(id);let data=null,editing='';const fields=['title','category','hero','summary','body'];const key='light-e7-guide-draft-v1';const statChoices = ['ATK%', 'ATK FLAT', 'HP%', 'HP FLAT', 'DEF%', 'DEF FLAT', 'SPEED', 'CRIT', 'CDMG', 'EFF', 'EFF RES'];
+const $=id=>document.getElementById(id);let data=null,editing='';const fields=['title','category','hero','summary','body'];const initialHero = new URLSearchParams(location.search).get('new') || '';
+const key='light-e7-guide-draft-v1' + (initialHero ? ':' + initialHero : '');const statChoices = ['ATK%', 'ATK FLAT', 'HP%', 'HP FLAT', 'DEF%', 'DEF FLAT', 'SPEED', 'CRIT', 'CDMG', 'EFF', 'EFF RES'];
 const statAliases = {
   'FLAT ATK': 'ATK FLAT', 'FLAT ATTACK': 'ATK FLAT', 'ATTACK%': 'ATK%',
   'FLAT HP': 'HP FLAT', 'FLAT HEALTH': 'HP FLAT', 'HEALTH%': 'HP%',
@@ -436,6 +437,12 @@ function read(isDraft = false) {
   return post;
 }
 function fill(post) {
+  clearTimeout(timer);
+  $('preview').replaceChildren();
+  $('previewBox').hidden = true;
+  $('publishBox').hidden = true;
+  $('output').value = '';
+  $('heroSearch').value = '';
   for (const [key, input] of tipInputs) input.value = post.build?.gameplayTips?.[key] ?? '';
   fields.forEach(key => { $(key).value = post[key] || (key === 'category' ? 'Hero guide' : ''); });
   inlineImages = {...post.inlineImages};
@@ -514,7 +521,23 @@ renderSetOptions();
 $('artifactSearch').addEventListener('input', () => updatePicker('artifacts'));
 $('hero').addEventListener('change', syncBuildVisibility);
 $('category').addEventListener('change', syncBuildVisibility);
-function status(s){$('status').textContent=s}function option(select,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)}function draft(){try{localStorage.setItem(key,JSON.stringify({editing,...read(true)}));status('Draft saved in this browser.')}catch{status('Local storage unavailable.')}}async function load(){const r=await fetch('../content.json',{cache:'no-store'});if(!r.ok)throw Error('Content unavailable');return r.json()}load().then(d=>{data=d;loadStandardBuilds(d);d.heroes.forEach(h=>option($('hero'),h.id,h.name));d.posts.forEach(p=>option($('existing'),p.id,p.title));try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){editing=saved.editing||'';$('existing').value=editing;fill(saved)}}catch{}$('prepare').disabled=false;status('Ready. Drafts stay on this device until you publish.');}).catch(e=>{status(e.message);$('standardBuildStatus').textContent=e.message});$('existing').onchange=()=>{editing=$('existing').value;fill(data?.posts.find(p=>p.id===editing)||{});$('publishBox').hidden=true};$('reset').onclick=()=>{editing='';$('existing').value='';fill({});$('publishBox').hidden=true;status('New guide ready.')};$('save').onclick=draft;$('show').onclick=()=>{const p=read();const preview=$('preview');const banner=guideBuild.banner(p,data?.heroes?.find(h=>h.id===p.hero),data?.tierList);if(banner)preview.replaceChildren(banner);else preview.textContent=p.title+'\n'+p.category+'\n\n'+p.summary;const build=guideBuild.render(p.build,data?.heroes?.find(hero=>hero.id===p.hero));if(build)preview.append(build);const article=document.createElement('div');article.className='guide-body';article.innerHTML=guideBody.render(p.body,p.inlineImages);preview.append(article);$('previewBox').hidden=false};$('prepare').onclick=async()=>{
+function status(s){$('status').textContent=s}function option(select,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)}function draft(){try{localStorage.setItem(key,JSON.stringify({editing,...read(true)}));status('Draft saved in this browser.')}catch{status('Local storage unavailable.')}}async function load(){const r=await fetch('../content.json',{cache:'no-store'});if(!r.ok)throw Error('Content unavailable');return r.json()}load().then(d=>{data=d;loadStandardBuilds(d);d.heroes.forEach(h=>option($('hero'),h.id,h.name));d.posts.forEach(p=>option($('existing'),p.id,p.title));try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){editing=saved.editing||'';$('existing').value=editing;fill(saved)}else fill({hero:initialHero})}catch{fill({hero:initialHero})}
+$('startNew').disabled=false;$('reset').disabled=false;$('prepare').disabled=false;status('Ready. Drafts stay on this device until you publish.');}).catch(e=>{status(e.message);$('standardBuildStatus').textContent=e.message});function startNewGuide(){
+  editing='';
+  $('existing').value='';
+  fill({hero:initialHero});
+  draft();
+  $('title').focus();
+}
+$('existing').onchange=()=>{
+  if (!$('existing').value) return startNewGuide();
+  editing=$('existing').value;
+  fill(data.posts.find(p=>p.id===editing)||{});
+  draft();
+};
+$('reset').disabled=true;
+$('startNew').onclick=$('reset').onclick=startNewGuide;
+$('save').onclick=draft;$('show').onclick=()=>{const p=read();const preview=$('preview');const banner=guideBuild.banner(p,data?.heroes?.find(h=>h.id===p.hero),data?.tierList);if(banner)preview.replaceChildren(banner);else preview.textContent=p.title+'\n'+p.category+'\n\n'+p.summary;const build=guideBuild.render(p.build,data?.heroes?.find(hero=>hero.id===p.hero));if(build)preview.append(build);const article=document.createElement('div');article.className='guide-body';article.innerHTML=guideBody.render(p.body,p.inlineImages);preview.append(article);$('previewBox').hidden=false};$('prepare').onclick=async()=>{
   if (processingImage || processingInlineImage) { status('Wait for the image to finish processing.'); return; }
   if (setOptions.length > 1 && setOptions.some(ids => !ids.length && inputsFor(ids).some(([, input]) => input.value !== ''))) {
     status('Choose a gear set for each option with minimum stats.');
