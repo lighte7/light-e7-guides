@@ -224,7 +224,11 @@ const guideBuild = (() => {
         column.append(setGroup(ids), targets);
         columns.append(column);
       });
-      if (columns.children.length) add('Minimum Recommended', [columns]);
+      if (columns.children.length) {
+        add('Minimum Recommended', [columns]);
+        const count = build.setOptions.filter(ids => Array.isArray(ids) && ids.length).length;
+        if (options && columns.children.length === count) options.closest('dl').remove();
+      }
     } else {
       const targets = statList(build?.minimumStats);
       if (targets.children.length) {
