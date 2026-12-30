@@ -243,8 +243,20 @@ const guideBuild = (() => {
       const portrait = document.createElement('img');
       portrait.alt = '';
       portrait.width = portrait.height = 112;
-      portrait.addEventListener('error', () => portrait.remove());
-      portrait.src = new URL('portraits/' + hero.id + '.webp', base).href;
+      const fallback = new URL('portraits/' + hero.id + '.webp', base).href;
+      const gameId = hero.id === 'azure-blood-dancer-ravi' ? 'c5019' : hero.gameId;
+      const alternate = ['c6023','c5069','c5190','c2187','c7016','c1183','c5147','c2186','c1191','c6024','c1189','c2181','c2188','c1193','c2185','c1180','c2184','c2076','c2148','c5112'];
+      const artId = alternate.includes(gameId) ? gameId + '_1' : gameId;
+      portrait.onerror = () => {
+        if (portrait.src === fallback) return portrait.remove();
+        portrait.classList.remove('gear-art');
+        portrait.src = fallback;
+      };
+      if (/^c\d+(_1)?$/.test(artId) && artId !== 'c5004') {
+        portrait.className = 'gear-art';
+        portrait.referrerPolicy = 'no-referrer';
+        portrait.src = 'https://e7codex.com/assets/' + artId + '/pose.webp';
+      } else portrait.src = fallback;
       const name = document.createElement('strong');
       name.textContent = hero.name;
       const heading = document.createElement('h3');

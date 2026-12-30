@@ -200,3 +200,12 @@ header.hero-banner {
 .hero-banner p {margin:0;white-space:pre-line;color:#d6e0ef}
 .hero-banner small {font-size:13px;color:#afc2dd}
 @media(max-width:600px){header.hero-banner{justify-content:center;text-align:center;gap:16px}.hero-banner > img{width:88px;height:88px}.hero-badges{justify-content:center}}
+
+.guide-build .gear-hero:has(.gear-art) {
+  gap:12px; padding:16px 8px;
+  background:radial-gradient(ellipse at center,#304765,#14243c 75%);
+}
+.gear-hero img.gear-art {
+  width:100%; height:clamp(260px,42cqw,376px); object-fit:contain;
+  border-radius:0; box-shadow:none; filter:drop-shadow(0 6px 7px #070e1c66);
+}
